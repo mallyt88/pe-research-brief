@@ -1,0 +1,9 @@
+{
+  "tpg": [
+    { "type": "rss", "name": "Google News: TPG Southeast Asia", "url": "https://news.google.com/rss/search?q=TPG+Southeast+Asia&hl=en-US&gl=US&ceid=US:en" },
+    { "type": "rss", "name": "DealStreetAsia: TPG", "url": "https://www.dealstreetasia.com/?s=TPG&feed=rss2" },
+    { "type": "email", "name": "Gmail alerts label", "label": "PE-Alerts/TPG" },
+    { "type": "factiva", "name": "Factiva saved search (stub)", "enabled": false },
+    { "type": "mergermarket", "name": "Mergermarket saved search (stub)", "enabled": false }
+  ]
+}

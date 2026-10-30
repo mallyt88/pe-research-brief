@@ -1,0 +1,10 @@
+[
+  {
+    "key": "tpg",
+    "name": "TPG Inc.",
+    "regions": ["Southeast Asia"],
+    "funds": ["TPG Capital", "TPG Rise", "TPG Rise Climate"],
+    "sector_focus": ["healthcare", "consumer", "climate/energy"],
+    "active": true
+  }
+]
