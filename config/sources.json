@@ -5,5 +5,22 @@
     { "type": "email", "name": "Gmail alerts label", "label": "PE-Alerts/TPG" },
     { "type": "factiva", "name": "Factiva saved search (stub)", "enabled": false },
     { "type": "mergermarket", "name": "Mergermarket saved search (stub)", "enabled": false }
+  ],
+  "eqt": [
+    { "type": "rss", "name": "Google News: EQT Southeast Asia", "url": "https://news.google.com/rss/search?q=EQT+BPEA+Southeast+Asia&hl=en-US&gl=US&ceid=US:en" },
+    { "type": "rss", "name": "DealStreetAsia: EQT", "url": "https://www.dealstreetasia.com/?s=EQT&feed=rss2" },
+    { "type": "email", "name": "Gmail alerts label", "label": "PE-Alerts/EQT" },
+    { "type": "factiva", "name": "Factiva saved search (stub)", "enabled": false },
+    { "type": "mergermarket", "name": "Mergermarket saved search (stub)", "enabled": false }
+  ],
+  "seatown": [
+    { "type": "rss", "name": "Google News: SeaTown Holdings", "url": "https://news.google.com/rss/search?q=%22SeaTown+Holdings%22&hl=en-US&gl=US&ceid=US:en" },
+    { "type": "rss", "name": "DealStreetAsia: SeaTown", "url": "https://www.dealstreetasia.com/?s=SeaTown&feed=rss2" },
+    { "type": "email", "name": "Gmail alerts label", "label": "PE-Alerts/SeaTown" }
+  ],
+  "platinum-equity": [
+    { "type": "rss", "name": "Google News: Platinum Equity Southeast Asia", "url": "https://news.google.com/rss/search?q=%22Platinum+Equity%22+Southeast+Asia&hl=en-US&gl=US&ceid=US:en" },
+    { "type": "rss", "name": "DealStreetAsia: Platinum Equity", "url": "https://www.dealstreetasia.com/?s=Platinum+Equity&feed=rss2" },
+    { "type": "email", "name": "Gmail alerts label", "label": "PE-Alerts/PlatinumEquity" }
   ]
 }

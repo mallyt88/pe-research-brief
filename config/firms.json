@@ -33,5 +33,82 @@
       }
     ],
     "active": true
+  },
+  {
+    "key": "eqt",
+    "name": "EQT AB",
+    "regions": ["Southeast Asia"],
+    "funds": [
+      "EQT Private Capital Asia (formerly BPEA)",
+      "EQT Private Capital",
+      "EQT Infrastructure",
+      "EQT Nexus Asia",
+      "EQT Real Estate"
+    ],
+    "sectors": [
+      "Technology & Software",
+      "Healthcare",
+      "Services",
+      "Industrial Technology"
+    ],
+    "known_assets": [
+      {
+        "name": "PropertyGuru",
+        "aliases": ["PropertyGuru"],
+        "sector": "Technology & Software",
+        "fund": "EQT Private Capital Asia (formerly BPEA)"
+      },
+      {
+        "name": "Asia OneHealthcare",
+        "aliases": [
+          "Asia OneHealthcare", "Columbia Asia", "A1H", "A1Health",
+          "TPG's Malaysian hospitals", "TPG's Malaysia hospitals",
+          "Malaysian hospital assets", "Malaysia hospital assets"
+        ],
+        "sector": "Healthcare",
+        "fund": "EQT Private Capital Asia (formerly BPEA)",
+        "note": "Tracked here as a prospective bidder, not an existing EQT holding — same underlying deal also appears in TPG's brief as an exit, since TPG is the seller."
+      }
+    ],
+    "active": true
+  },
+  {
+    "key": "seatown",
+    "name": "SeaTown Holdings",
+    "regions": ["Southeast Asia"],
+    "funds": [
+      "SeaTown Private Credit Fund III",
+      "SeaTown Private Capital (growth equity)"
+    ],
+    "sectors": [
+      "Private Credit",
+      "Growth Equity",
+      "Healthcare",
+      "Consumer & Technology"
+    ],
+    "known_assets": [
+      { "name": "Vinpearl", "aliases": ["Vinpearl"], "sector": "Consumer & Technology", "fund": "SeaTown Private Credit Fund III" },
+      { "name": "AddVita", "aliases": ["AddVita"], "sector": "Healthcare", "fund": "SeaTown Private Capital (growth equity)" },
+      { "name": "Foundation Healthcare Holdings", "aliases": ["Foundation Healthcare"], "sector": "Healthcare", "fund": "SeaTown Private Capital (growth equity)" }
+    ],
+    "active": true
+  },
+  {
+    "key": "platinum-equity",
+    "name": "Platinum Equity",
+    "regions": ["Southeast Asia"],
+    "funds": [
+      "Platinum Equity Capital Partners V",
+      "Platinum Equity Small Cap Fund"
+    ],
+    "sectors": [
+      "Industrials & Manufacturing",
+      "Electronics"
+    ],
+    "known_assets": [
+      { "name": "PCI Limited", "aliases": ["PCI Limited", "PCI"], "sector": "Electronics", "fund": "Platinum Equity Small Cap Fund" },
+      { "name": "Compart Systems", "aliases": ["Compart Systems"], "sector": "Electronics", "fund": "Platinum Equity Small Cap Fund" }
+    ],
+    "active": true
   }
 ]
