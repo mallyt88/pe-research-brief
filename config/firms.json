@@ -3,8 +3,35 @@
     "key": "tpg",
     "name": "TPG Inc.",
     "regions": ["Southeast Asia"],
-    "funds": ["TPG Capital", "TPG Rise", "TPG Rise Climate"],
-    "sector_focus": ["healthcare", "consumer", "climate/energy"],
+    "funds": [
+      "TPG Capital",
+      "TPG Growth",
+      "TPG Rise / TPG Rise Climate",
+      "TPG Angelo Gordon (Credit)",
+      "TPG Real Estate",
+      "TPG Market Solutions"
+    ],
+    "sectors": [
+      "Healthcare",
+      "Consumer & Retail",
+      "Financial Services",
+      "Technology & Software",
+      "Business Services",
+      "Climate & Energy",
+      "Industrials"
+    ],
+    "known_assets": [
+      {
+        "name": "Asia OneHealthcare",
+        "aliases": [
+          "Asia OneHealthcare", "Columbia Asia", "A1H", "A1Health",
+          "TPG's Malaysian hospitals", "TPG's Malaysia hospitals",
+          "Malaysian hospital assets", "Malaysia hospital assets"
+        ],
+        "sector": "Healthcare",
+        "fund": "TPG Capital"
+      }
+    ],
     "active": true
   }
 ]

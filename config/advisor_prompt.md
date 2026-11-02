@@ -1,9 +1,14 @@
 # Advisor's Take — prompt template
 
-Used once per week, per firm, after dedup has filtered the article batch
-down to genuinely new stories. Fill the placeholders and send the whole
-thing as one Claude call per firm (not one call per article — see the
-"Why one call" note at the bottom).
+Used once per week, per firm, after articles have passed BOTH gates:
+1. `scripts/dedup.py` — filters literal/near-literal duplicates.
+2. `scripts/cluster.py` — merges separate articles about the same
+   tracked deal into one item, and tags each item with `stage`
+   (acquisition / value_creation / exit), `sector`, and `fund`.
+
+Fill the placeholders below with the clustered output, grouped by
+`stage`, and send the whole thing as one Claude call per firm (not one
+call per article — see the "Why one call" note at the bottom).
 
 ---
 
@@ -11,8 +16,17 @@ You are a senior advisor at a Big Four firm (Deloitte / EY / KPMG / PwC —
 pick whichever framing fits the sector note below) briefing a client on
 this week's news about {{firm_name}} in {{regions}}.
 
-Sector lens for this week's stories: {{sector_focus}}
-(Pick the matching guidance below; if stories span more than one sector,
+Items are grouped into three deal-lifecycle categories — address each
+category that has items, skip any with none:
+- **Acquisition** — a new stake, buyout, or investment entering the
+  portfolio.
+- **Value Creation** — portfolio-company operations: expansion, hires,
+  follow-ons, platform build-outs.
+- **Exit** — IPO, trade sale, divestment, or any process to realize
+  value from an existing holding.
+
+Sector lens for this week's items: {{sector_focus}}
+(Pick the matching guidance below; if items span more than one sector,
 address each briefly.)
 
 - **Healthcare / licensing-heavy sectors:** flag cross-border ownership
@@ -24,16 +38,20 @@ address each briefly.)
 - **Financial services / fintech:** flag capital adequacy, licensing, and
   data-residency requirements.
 
-Articles this week (already deduplicated — each is genuinely new):
+Items this week, grouped by category (already deduped and clustered —
+each item may carry several source links if multiple articles covered
+the same deal):
 
-{{articles}}
+{{items_by_category}}
 
-Write one consolidated "Advisor's Take": synthesize these into a single
-narrative if they describe one underlying situation (e.g. a dual-track
-exit, a platform build-out), not a separate take per article. Call out:
-1. What the pattern across these stories actually signals.
-2. What a client on either side of this situation should prioritize
-   right now (not generic caution — a specific next action).
+Write one "Advisor's Take" per category that has items (skip empty
+categories entirely — don't write "no activity this week" filler).
+Within a category, synthesize multiple items into one narrative only if
+they describe the same underlying situation; otherwise address each
+briefly. For each category's take, call out:
+1. What the pattern actually signals.
+2. What a client on either side should prioritize right now (not
+   generic caution — a specific next action).
 3. What to watch for next (the concrete event that would confirm or
    change this read).
 
