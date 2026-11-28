@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmwatch — Private Equity Weekly Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F2ED;
+    --ink: #1E1C18;
+    --accent: #8A5A2B;
+    --accent-dark: #5F3C18;
+    --card-border: #E3DDCC;
+    --muted: #847C6C;
+    --body-text: #3A362E;
+    --card-tint: #F7F3E8;
+    --tag-bg: #F0EBDB;
+    --tag-text: #6B5A3A;
+    --gold: #C9A876;
+    --quiet: #D8CFBE;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; }
+  h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; margin: 0; }
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 20px; }
+  .topbar { width: 100%; background: var(--ink); }
+  .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; color: var(--bg); letter-spacing: 0.3px; }
+  .brand-sub { font-size: 13px; color: var(--gold); }
+  .nav { display: flex; gap: 24px; font-size: 14px; }
+  .nav a { color: var(--quiet); }
+  .masthead { padding: 40px 0 28px 0; }
+  .masthead-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
+  .eyebrow { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 40px; }
+  .meta { text-align: right; font-size: 14px; color: #5B564C; }
+  .layout { display: flex; flex-wrap: wrap; gap: 40px; padding-bottom: 60px; }
+  .main-col { flex: 999 1 640px; min-width: 0; display: flex; flex-direction: column; gap: 36px; }
+  .sidebar { flex: 1 1 280px; min-width: 260px; display: flex; flex-direction: column; gap: 24px; }
+  .callout { background: var(--ink); border-radius: 4px; padding: 28px; }
+  .callout-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .callout p { font-size: 15px; line-height: 1.7; color: #EDE8DC; margin: 0; }
+  .callout strong { color: #fff; }
+  .firm-block { display: flex; flex-direction: column; gap: 18px; }
+  .firm-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--ink); padding-bottom: 10px; }
+  .firm-header h2 { font-size: 24px; }
+  .firm-header .sub { font-size: 13px; color: var(--muted); }
+  .card { background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 26px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .tag { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+  .tag-stage { background: var(--ink); color: var(--bg); }
+  .tag-meta { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--card-border); }
+  .card h3 { font-size: 21px; margin-bottom: 8px; }
+  .card .byline { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .card p { font-size: 15px; line-height: 1.6; color: var(--body-text); margin: 0 0 16px 0; }
+  .sources-box { background: var(--card-tint); border-radius: 2px; padding: 14px 18px; }
+  .sources-box .label { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  .sources-box .links { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+  .quiet-box { border: 1px dashed var(--quiet); border-radius: 4px; padding: 18px 22px; font-size: 14px; color: var(--muted); }
+  .sidebar-card { background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; }
+  .sidebar-card.dark { background: var(--ink); color: var(--bg); }
+  .sidebar-card h3 { font-size: 16px; margin-bottom: 12px; }
+  .sidebar-card.dark h3 { color: var(--bg); }
+  .kv { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin-bottom: 10px; }
+  .kv span:last-child { color: var(--gold); text-align: right; }
+  .sidebar-card:not(.dark) .kv span:last-child { color: var(--body-text); }
+  .timeline-section h2 { font-size: 26px; border-bottom: 1px solid var(--ink); padding-bottom: 10px; margin-bottom: 20px; }
+  .timeline { display: flex; flex-direction: column; gap: 0; border-left: 2px solid var(--card-border); margin-left: 6px; }
+  .week { position: relative; padding: 0 0 26px 26px; }
+  .week:last-child { padding-bottom: 0; }
+  .week::before { content: ""; position: absolute; left: -7px; top: 4px; width: 12px; height: 12px; border-radius: 50%; background: var(--quiet); border: 2px solid var(--bg); }
+  .week.active::before { background: var(--accent); }
+  .week-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+  .week-head .range { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .week-status { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; }
+  .week-status.active { background: var(--tag-bg); color: var(--accent); border: 1px solid var(--card-border); }
+  .week-status.quiet { color: var(--muted); }
+  .week ul { margin: 6px 0 0 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: var(--body-text); }
+  .week ul li { margin-bottom: 4px; }
+  .week .quiet-line { font-size: 14px; color: var(--muted); }
+  footer { max-width: 1200px; margin: 20px auto 0 auto; padding: 20px 20px 40px 20px; border-top: 1px solid var(--card-border); }
+  footer p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+  @media (max-width: 680px) {
+    h1 { font-size: 30px; }
+    .meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">Firmwatch</span>
+      <span class="brand-sub">Private Equity Intelligence</span>
+    </div>
+    <div class="nav">
+      <a href="#">Firms</a>
+      <a href="#">Regions</a>
+      <a href="#timeline">Archive</a>
+      <a href="#">About</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="masthead">
+    <div class="masthead-row">
+      <div>
+        <div class="eyebrow">Weekly Brief · Watchlist</div>
+        <h1>Private Equity in Southeast Asia</h1>
+      </div>
+      <div class="meta">
+        <div>Refreshed 28 Nov 2026</div>
+        <div style="margin-top:4px;">4 firms tracked · 1 story in play</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <div class="main-col">
+
+      <div class="callout">
+        <div class="callout-label">This week</div>
+        <p>
+          No new developments found for any tracked firm this week. The one open story — TPG's Asia OneHealthcare dual-track exit — remains unresolved: the draft prospectus filed 28 Oct has not yet been registered, and no trade-sale bid outcome has been reported. See the full story-so-far timeline below.
+        </p>
+      </div>
+
+      <!-- TPG -->
+      <div class="firm-block">
+        <div class="firm-header">
+          <h2>TPG Inc.</h2>
+          <div class="sub">TPG Capital · Southeast Asia</div>
+        </div>
+
+        <div class="card">
+          <div class="tags">
+            <span class="tag tag-stage">Exit · In progress</span>
+            <span class="tag tag-meta">Healthcare</span>
+            <span class="tag tag-meta">TPG Capital</span>
+          </div>
+          <h3>Asia OneHealthcare: dual-track IPO + trade-sale process</h3>
+          <div class="byline">First reported 14 Oct 2026 · last update 31 Oct 2026 · no outcome yet as of 28 Nov 2026</div>
+          <p>
+            Asia OneHealthcare Bhd — TPG and Hong Leong Group's hospital group, 23 hospitals (22 Malaysia, 1 Vietnam) — filed a draft prospectus for a Bursa Malaysia listing of up to 4.38bn shares (3.86bn offer-for-sale, 521.1m new). FY26 net profit RM344.4mil, reversing an RM85.8mil loss. In parallel, IHH Healthcare is weighing a trade-sale bid against Blackstone, EQT and KKR. As of this week: prospectus still not registered, no bid result announced, no listing date confirmed.
+          </p>
+          <div class="sources-box">
+            <div class="label">Sources (5)</div>
+            <div class="links">
+              <a href="https://www.thestar.com.my/business/business-news/2026/10/30/asia-onehealthcare-files-listing-draft-prospectus" target="_blank" rel="noopener">thestar.com.my — "Asia OneHealthcare files listing draft prospectus" · 30 Oct 2026 →</a>
+              <a href="https://www.sc.com.my/resources/prospectus-exposure/prospectus-exposure-asia-onehealthcare-berhad" target="_blank" rel="noopener">sc.com.my — Securities Commission draft prospectus exposure · 28 Oct 2026 →</a>
+              <a href="https://www.thestar.com.my/business/business-news/2026/10/15/ihh-eyes-tpgs-malaysian-hospital-assets-for-sale" target="_blank" rel="noopener">thestar.com.my — "IHH eyes TPG's Malaysian hospital assets for sale" · 15 Oct 2026 →</a>
+              <a href="https://www.thestar.com.my/business/business-news/2026/10/14/ihh-healthcare-said-to-join-race-for-tpgs-malaysian-hospitals" target="_blank" rel="noopener">thestar.com.my — "IHH Healthcare said to join race for TPG's Malaysian hospitals" · 14 Oct 2026 →</a>
+              <span style="color: var(--muted);">TNGlobal — "TPG closes debut Asia growth fund at $1.3B" · 31 Oct 2026 (firm-level, not asset-specific)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- EQT -->
+      <div class="firm-block">
+        <div class="firm-header">
+          <h2>EQT AB</h2>
+          <div class="sub">EQT Private Capital Asia (formerly BPEA) · Southeast Asia</div>
+        </div>
+        <div class="quiet-box">
+          No new activity found for EQT in Southeast Asia this week. Still listed as a prospective bidder in TPG's Asia OneHealthcare trade-sale track (see above) — no change since 15 Oct.
+        </div>
+      </div>
+
+      <!-- SeaTown -->
+      <div class="firm-block">
+        <div class="firm-header">
+          <h2>SeaTown Holdings</h2>
+          <div class="sub">Private Credit · Growth Equity · Southeast Asia</div>
+        </div>
+        <div class="quiet-box">
+          No new activity found this week. Most recent known deal: a $255mil strategic investment in Vinpearl (Vietnam), reported 24 Jun 2026 — well outside this window.
+        </div>
+      </div>
+
+      <!-- Platinum Equity -->
+      <div class="firm-block">
+        <div class="firm-header">
+          <h2>Platinum Equity</h2>
+          <div class="sub">Industrials & Manufacturing · Electronics · Southeast Asia</div>
+        </div>
+        <div class="quiet-box">
+          No new activity found this week. Regional footprint has historically concentrated in Singapore electronics/manufacturing bolt-ons (PCI, Compart Systems) — both since divested.
+        </div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="firm-block timeline-section" id="timeline">
+        <h2>The story so far: Asia OneHealthcare, week by week</h2>
+        <p style="font-size: 14px; color: var(--muted); margin: -8px 0 18px 0;">
+          A real, week-by-week reconstruction of what this brief would have shown each week since the story was first picked up — including the quiet weeks. Nothing here is invented: every dated item has a source link above or was confirmed by search; weeks with no reporting found are marked quiet rather than filled with filler.
+        </p>
+        <div class="timeline">
+
+          <div class="week active">
+            <div class="week-head">
+              <span class="range">Week of 12–18 Oct 2026</span>
+              <span class="week-status active">First seen</span>
+            </div>
+            <ul>
+              <li>14 Oct — IHH Healthcare said to join race for TPG's Malaysian hospitals (The Star)</li>
+              <li>15 Oct — IHH eyes TPG's Malaysian hospital assets for sale (The Star) — confirms the bidder field: IHH, Blackstone, EQT, KKR, Warburg Pincus sounded out</li>
+            </ul>
+          </div>
+
+          <div class="week">
+            <div class="week-head">
+              <span class="range">Week of 19–25 Oct 2026</span>
+              <span class="week-status quiet">Quiet</span>
+            </div>
+            <div class="quiet-line">No new reporting found.</div>
+          </div>
+
+          <div class="week active">
+            <div class="week-head">
+              <span class="range">Week of 26 Oct – 1 Nov 2026</span>
+              <span class="week-status active">Major update</span>
+            </div>
+            <ul>
+              <li>28 Oct — Draft prospectus filed with the Securities Commission Malaysia (up to 4.38bn shares)</li>
+              <li>29–30 Oct — Press coverage reveals deal structure and financials: FY26 swing to RM344.4mil net profit from an RM85.8mil loss; current footprint 23 hospitals, not the 31 reported at the 2019 acquisition</li>
+              <li>31 Oct — TPG closes debut Asia growth fund at $1.3B (firm-level news, not asset-specific)</li>
+            </ul>
+          </div>
+
+          <div class="week">
+            <div class="week-head">
+              <span class="range">Week of 2–8 Nov 2026</span>
+              <span class="week-status quiet">Quiet</span>
+            </div>
+            <div class="quiet-line">No new reporting found.</div>
+          </div>
+
+          <div class="week">
+            <div class="week-head">
+              <span class="range">Week of 9–15 Nov 2026</span>
+              <span class="week-status quiet">Quiet</span>
+            </div>
+            <div class="quiet-line">No new reporting found.</div>
+          </div>
+
+          <div class="week">
+            <div class="week-head">
+              <span class="range">Week of 16–22 Nov 2026</span>
+              <span class="week-status quiet">Quiet</span>
+            </div>
+            <div class="quiet-line">No new reporting found.</div>
+          </div>
+
+          <div class="week">
+            <div class="week-head">
+              <span class="range">Week of 23–28 Nov 2026 (this week)</span>
+              <span class="week-status quiet">Quiet</span>
+            </div>
+            <div class="quiet-line">No new reporting found. Prospectus still not registered; no bid outcome announced. Next real signal to watch for: SC registration, a listing date, or a trade-sale announcement.</div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card dark">
+        <h3>Watchlist</h3>
+        <div class="kv"><span>TPG Inc.</span><span>1 open story</span></div>
+        <div class="kv"><span>EQT AB</span><span style="color:var(--quiet);">quiet</span></div>
+        <div class="kv"><span>SeaTown Holdings</span><span style="color:var(--quiet);">quiet</span></div>
+        <div class="kv" style="margin-bottom:0;"><span>Platinum Equity</span><span style="color:var(--quiet);">quiet</span></div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>This run</h3>
+        <div class="kv"><span>Weeks reconstructed</span><span>7</span></div>
+        <div class="kv"><span>Active weeks</span><span>2</span></div>
+        <div class="kv" style="margin-bottom:0;"><span>Quiet weeks</span><span>5</span></div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>Jump to</h3>
+        <div style="display:flex; flex-direction:column; gap:10px; font-size:14px;">
+          <a href="#timeline">Full timeline ↓</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>
+    Research assembled via web search and this project's dedup/clustering pipeline; not yet fully automated end to end. Advisor-style commentary elsewhere in this project is Claude's own analysis, not investment advice. This static page is a hand-generated snapshot — see the project repository for the live pipeline.
+  </p>
+</footer>
+
+</body>
+</html>
