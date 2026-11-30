@@ -61,7 +61,7 @@ def load_json(path: Path):
 
 
 def group_by_stage(items: list) -> dict:
-    groups = {"acquisition": [], "value_creation": [], "exit": [], "uncategorized": []}
+    groups = {"acquisition": [], "value_creation": [], "exit": [], "fundraising": [], "uncategorized": []}
     for item in items:
         groups.setdefault(item.get("stage", "uncategorized"), []).append(item)
     return groups
@@ -73,6 +73,7 @@ def format_items_by_category(items: list) -> str:
         "acquisition": "ACQUISITION",
         "value_creation": "VALUE CREATION",
         "exit": "EXIT",
+        "fundraising": "FUNDRAISING",
         "uncategorized": "UNCATEGORIZED (stage not auto-detected — treat as context)",
     }
     blocks = []

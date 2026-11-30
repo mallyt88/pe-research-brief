@@ -4,7 +4,8 @@ Used once per week, per firm, after articles have passed BOTH gates:
 1. `scripts/dedup.py` — filters literal/near-literal duplicates.
 2. `scripts/cluster.py` — merges separate articles about the same
    tracked deal into one item, and tags each item with `stage`
-   (acquisition / value_creation / exit), `sector`, and `fund`.
+   (acquisition / value_creation / exit / fundraising), `sector`,
+   and `fund`.
 
 Fill the placeholders below with the clustered output, grouped by
 `stage`, and send the whole thing as one Claude call per firm (not one
@@ -16,7 +17,7 @@ You are a senior advisor at a Big Four firm (Deloitte / EY / KPMG / PwC —
 pick whichever framing fits the sector note below) briefing a client on
 this week's news about {{firm_name}} in {{regions}}.
 
-Items are grouped into three deal-lifecycle categories — address each
+Items are grouped into four deal-lifecycle categories — address each
 category that has items, skip any with none:
 - **Acquisition** — a new stake, buyout, or investment entering the
   portfolio.
@@ -24,6 +25,10 @@ category that has items, skip any with none:
   follow-ons, platform build-outs.
 - **Exit** — IPO, trade sale, divestment, or any process to realize
   value from an existing holding.
+- **Fundraising** — the firm closing or raising a new fund. This is
+  firm-level (new dry powder, strategy signal), not tied to a specific
+  portfolio asset — frame the take around what it signals for future
+  deal flow and competitive dynamics, not around an existing holding.
 
 Sector lens for this week's items: {{sector_focus}}
 (Pick the matching guidance below; if items span more than one sector,

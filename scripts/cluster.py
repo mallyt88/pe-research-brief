@@ -13,7 +13,7 @@ fixes that by grouping articles that mention the same tracked asset
 sources, instead of two near-identical cards.
 
 It also tags every article/cluster with:
-  - stage:  "acquisition" | "value_creation" | "exit" | "uncategorized"
+  - stage:  "acquisition" | "value_creation" | "exit" | "fundraising" | "uncategorized"
   - sector: from config/firms.json -> known_assets[].sector (fallback: null)
   - fund:   from config/firms.json -> known_assets[].fund   (fallback: null)
 
@@ -49,6 +49,17 @@ STAGE_KEYWORDS = {
         "expands", "expansion", "hires", "appoints", "launches",
         "follow-on", "platform", "partnership", "opens", "restructur",
         "refinanc", "operational", "names new", "senior hire",
+    ],
+    "fundraising": [
+        # A new fund closing or raising capital — not a deal on a specific
+        # asset, so it needs its own stage rather than forcing it into
+        # acquisition/exit/value_creation (see the pipeline note this
+        # produced in data/weekly/tpg_2026-W45_advisor_take.md).
+        "closes debut", "closes new fund", "closes fund", "fund close",
+        "first close", "second close", "final close", "raises $",
+        "raises fund", "growth fund", "buyout fund", "credit fund",
+        "debut fund", "capital commitments", "assets under management",
+        "hard cap", "target fund",
     ],
 }
 
