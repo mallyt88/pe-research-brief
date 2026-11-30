@@ -126,7 +126,7 @@ def main():
 
         items = load_json(data_path)
         if not items:
-            print(f"{firm['name']}: 0 items this week — skipping the API call entirely")
+            print(f"{firm['name']}: 0 items this week - skipping the API call entirely")
             continue
 
         prompt = build_prompt(template, firm, items)
@@ -136,7 +136,8 @@ def main():
             max_tokens=1200,
             messages=[{"role": "user", "content": prompt}],
         )
-        take = response.content[0].text
+        text_blocks = [block.text for block in response.content if block.type == "text"]
+        take = "\n".join(text_blocks)
 
         out_path = WEEKLY_DIR / f"{firm['key']}_{args.week}_advisor_take.md"
         out_path.write_text(take, encoding="utf-8")
