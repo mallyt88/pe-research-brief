@@ -8,11 +8,19 @@ API and saves the response. Firms with zero items this week are skipped
 WITHOUT calling the API at all — no point paying for "nothing happened."
 
 Requires an Anthropic API key (separate from a Claude.ai/Code
-subscription), created at https://console.anthropic.com/settings/keys
-and set as an environment variable — never hardcoded here, never
-committed to git:
-    setx ANTHROPIC_API_KEY "sk-ant-..."
-(then open a new terminal so the variable takes effect).
+subscription), created at https://console.anthropic.com/settings/keys.
+Two ways to provide it — this script tries both, in this order:
+
+  1. An OS environment variable named ANTHROPIC_API_KEY.
+  2. A `.env` file in the project root (same folder as this script's
+     parent) containing a line: ANTHROPIC_API_KEY=sk-ant-...
+     This file is already covered by .gitignore — never commit it.
+
+The `.env` file is the more reliable option: an OS environment variable
+set with `setx` only becomes visible to processes started *after* it was
+set, which on this machine has meant restarting the whole app, not just
+opening a new terminal. A `.env` file has no such delay — any process
+reads it fresh, immediately, the moment it runs.
 
 Usage:
     python scripts/write_advisor_take.py --week 2026-W45
@@ -29,8 +37,23 @@ import anthropic
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_DIR = ROOT / "config"
 WEEKLY_DIR = ROOT / "data" / "weekly"
+ENV_FILE = ROOT / ".env"
 
 MODEL = "claude-sonnet-5-5"
+
+
+def load_api_key() -> str | None:
+    key = os.environ.get("ANTHROPIC_API_KEY")
+    if key:
+        return key
+
+    if ENV_FILE.exists():
+        for line in ENV_FILE.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line.startswith("ANTHROPIC_API_KEY="):
+                return line.split("=", 1)[1].strip().strip('"').strip("'")
+
+    return None
 
 
 def load_json(path: Path):
@@ -82,9 +105,10 @@ def main():
     parser.add_argument("--week", required=True, help="ISO week label, e.g. 2026-W45")
     args = parser.parse_args()
 
-    api_key = os.environ.get("ANTHROPIC_API_KEY")
+    api_key = load_api_key()
     if not api_key:
-        print("ANTHROPIC_API_KEY is not set. See this script's docstring for setup.")
+        print("No API key found (checked ANTHROPIC_API_KEY env var and .env file). "
+              "See this script's docstring for setup.")
         sys.exit(1)
 
     client = anthropic.Anthropic(api_key=api_key)
