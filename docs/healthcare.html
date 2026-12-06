@@ -1,0 +1,652 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmwatch — SEA Healthcare Exit Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F4F2ED; --ink: #1E1C18; --accent: #8A5A2B; --accent-dark: #5F3C18;
+    --card-border: #E3DDCC; --muted: #847C6C; --body-text: #3A362E;
+    --card-tint: #F7F3E8; --tag-bg: #F0EBDB; --tag-text: #6B5A3A; --gold: #C9A876; --quiet: #D8CFBE;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--ink); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { color: var(--accent-dark); text-decoration: underline; }
+  h1, h2, h3 { font-family: 'Source Serif 4', Georgia, serif; margin: 0; }
+  .wrap { width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 20px; }
+  .topbar { width: 100%; background: var(--ink); }
+  .topbar-inner { max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: baseline; gap: 10px; }
+  .brand-name { font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; color: var(--bg); letter-spacing: 0.3px; }
+  .brand-sub { font-size: 13px; color: var(--gold); }
+  .nav { display: flex; gap: 24px; font-size: 14px; }
+  .nav a { color: var(--quiet); }
+  .masthead { padding: 40px 0 28px 0; }
+  .masthead-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }
+  .eyebrow { font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+  h1 { font-size: 36px; }
+  .meta { text-align: right; font-size: 14px; color: #5B564C; }
+  .callout { background: var(--ink); border-radius: 4px; padding: 26px; margin: 28px 0; }
+  .callout-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+  .callout p { font-size: 15px; line-height: 1.7; color: #EDE8DC; margin: 0 0 14px 0; }
+  .callout p:last-child { margin-bottom: 0; }
+  .tabs { display: flex; gap: 10px; margin-bottom: 24px; }
+  .tab-btn { font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }
+  .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .view { display: none; }
+  .view.active { display: block; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; overflow: hidden; }
+  thead th { text-align: left; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--card-tint); }
+  tbody td { padding: 12px 14px; font-size: 14px; color: var(--body-text); border-bottom: 1px solid var(--card-border); vertical-align: top; }
+  tbody tr:last-child td { border-bottom: none; }
+  .score-cell { font-weight: 700; font-size: 16px; }
+  .bucket-tag { font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 3px 8px; border-radius: 3px; border: 1px solid var(--card-border); white-space: nowrap; }
+  .card { background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; margin-bottom: 18px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .tag { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }
+  .tag-meta { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--card-border); }
+  .kv { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--card-tint); }
+  .kv:last-child { border-bottom: none; }
+  .sidebar-card { background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; margin-bottom: 20px; }
+  .sidebar-card.dark { background: var(--ink); color: var(--bg); }
+  .sidebar-card h3 { font-size: 16px; margin-bottom: 12px; }
+  .sidebar-card.dark h3 { color: var(--bg); }
+  .layout { display: flex; flex-wrap: wrap; gap: 32px; padding-bottom: 60px; }
+  .main-col { flex: 999 1 640px; min-width: 0; overflow-x: auto; }
+  .sidebar { flex: 1 1 260px; min-width: 240px; }
+  footer { max-width: 1200px; margin: 20px auto 0 auto; padding: 20px 20px 40px 20px; border-top: 1px solid var(--card-border); }
+  footer p { font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }
+  @media (max-width: 680px) { h1 { font-size: 26px; } .meta { text-align: left; } }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">Firmwatch</span>
+      <span class="brand-sub">Private Equity Intelligence</span>
+    </div>
+    <div class="nav">
+      <a href="index.html">PE Weekly Brief</a>
+      <a href="healthcare.html">Healthcare Exit Watch</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="masthead">
+    <div class="masthead-row">
+      <div>
+        <div class="eyebrow">SEA Healthcare Watchlist · Exit Likelihood</div>
+        <h1>Specialty Healthcare Entities: Who's Likely to Sell Next</h1>
+      </div>
+      <div class="meta">
+        <div>First build: 6 Dec 2026</div>
+        <div style="margin-top:4px;">52 entities tracked · 6 with a live signal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">How to read the score</div>
+    <p>
+      Score out of 10 estimates exit likelihood, not just PE hold-duration. It's driven primarily by what's actually been reported (an active sale process scores far higher than a long hold with no news), with years-held and signal recency as modifiers — not the other way round. See the methodology note in the footer for the full rule set.
+    </p>
+    <p>
+      Of 52 entities, only 11 currently have an identified PE/financial sponsor; the other 41 (listed strategics, founder-owned, conglomerate subsidiaries) sit at a flat baseline score until real news about them specifically appears — this list does not guess at succession risk or portfolio-review rumors it hasn't actually found.
+    </p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showView('entities')">Specialist Healthcare Clinics</button>
+    <button class="tab-btn" onclick="showView('sponsors')">Private Equity Sponsors</button>
+  </div>
+
+  <div class="layout">
+    <div class="main-col">
+
+      <div id="view-entities" class="view active">
+        <table>
+          <thead>
+            <tr>
+              <th>Score</th><th>Entity</th><th>Country</th><th>Status</th><th>PE Sponsor</th><th>Latest signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            
+        <tr>
+          <td class="score-cell" style="color:#1E1C18;">9.0</td>
+          <td>Asia OneHealthcare (A1Health)</td>
+          <td>Malaysia (+1 Vietnam)</td>
+          <td><span class="bucket-tag">Active / Dual-Track</span></td>
+          <td>TPG (with Hong Leong)</td>
+          <td>Draft IPO prospectus filed Oct 2026 (Bursa, up to 4.38bn shares); dual track with trade sale at ~MYR 30bn valuation <a href="https://www.thestar.com.my/business/business-news/2026/10/30/asia-onehealthcare-files-listing-draft-prospectus" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#8A5A2B;">5.0</td>
+          <td>HMI Medical (Health Management International)</td>
+          <td>Singapore / Malaysia</td>
+          <td><span class="bucket-tag">Rumored Exploration</span></td>
+          <td>EQT (Mid Market Asia III)</td>
+          <td>EQT reportedly exploring sale of its stake (~US$600m, WSJ) <a href="https://www.marketscreener.com/news/eqt-looks-to-sell-stake-in-singapore-healthcare-provider-for-roughly-600-million-update-ce7f5cd9da88f72d" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">3.4</td>
+          <td>Foundation Healthcare</td>
+          <td>Singapore</td>
+          <td><span class="bucket-tag">Partial Exit, Overhang</span></td>
+          <td>SeaTown (Temasek / Seviora)</td>
+          <td>IPO Jul 2026 raised S$242m at S$0.76/share (partial liquidity) <a href="https://www.biospectrumasia.com/article/pdf/28002" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">3.4</td>
+          <td>Metro Pacific Health (MPH)</td>
+          <td>Philippines</td>
+          <td><span class="bucket-tag">Active / Dual-Track</span></td>
+          <td>KKR (with GIC)</td>
+          <td>Sale launched 2025 (Blackstone, TPG reported frontrunners); stalled Nov 2025 on price; MPIC wants to buy back ~30% <a href="https://bilyonaryo.com/2024/08/26/metro-pacific-healths-2024-agenda-auggie-palisoc-aims-for-61-occupancy-four-new-hospitals/health/" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1.6</td>
+          <td>Tamarind Health</td>
+          <td>Singapore / Malaysia / Philippines / Vietnam (+ HK, China)</td>
+          <td><span class="bucket-tag">Soft Forward Signal</span></td>
+          <td>Templewater (+ 65 Equity Partners)</td>
+          <td>Combined group may consider an SGX listing <a href="https://dealstreetasia.com/?p=424493" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>IHH Healthcare – Singapore ops</td>
+          <td>Singapore</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/klse/IHH/financials/" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Raffles Medical Group</td>
+          <td>Singapore</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.rafflesmedicalgroup.com/wp-content/uploads/2026/02/RafflesMedicalGroup_Media_Release_FY2025_Result_Announcement_23Feb2026.pdf" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Thomson Medical Group</td>
+          <td>Singapore / Malaysia / Vietnam</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://links.sgx.com/1.0.0/corporate-announcements/3HFAEU35DM0VTWJ3/902381_TMG%20FY2026%20Results%20Press%20Release.pdf" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Q&amp;M Dental Group</td>
+          <td>Singapore / Malaysia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www-web.itiger.com/news/1137487598" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Singapore Medical Group</td>
+          <td>Singapore</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://links.sgx.com/1.0.0/corporate-announcements/6XI22D42BR9DP05M/714872_AGM%20FY2021%20Presentation.pdf" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>ISEC Healthcare</td>
+          <td>Malaysia / Singapore</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://quartr.com/events/isec-healthcare-40t-h2-2025_FTeY3Wto" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>TMC Life Sciences (subsidiary of TMG)</td>
+          <td>Malaysia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://links.sgx.com/1.0.0/corporate-announcements/8L2GNQ1TE7EQSUPW/857935_TMG%20-%20FY2025%20Results%20Briefing.pdf" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>IHH Healthcare – Malaysia ops</td>
+          <td>Malaysia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/klse/IHH/financials/" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>KPJ Healthcare</td>
+          <td>Malaysia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.thestar.com.my/starpicks/2026/02/26/kpj-healthcare-bhd-reports-q4-fy2025-results-and-full-year-performance" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Avisena Healthcare</td>
+          <td>Malaysia</td>
+          <td><span class="bucket-tag">Fresh PE Entry</span></td>
+          <td>KKR (minority, reported 20–25%)</td>
+          <td>New deal (Sept 2026) <a href="https://www.thestar.com.my/business/business-news/2026/09/04/kkr-to-invest-in-malaysia039s-avisena-healthcare-to-support-expansion" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Bangkok Dusit Medical Services (BDMS)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://quartr.com/events/bangkok-dusit-medical-services-pcl-bdms-q4-2025_FYgLzri3" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Bumrungrad Hospital</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://quartr.com/events/bumrungrad-hospital-pcl-bh-q4-2025_FYYBLrvm" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Ramkhamhaeng Hospital (RAM)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://investor.ram-hosp.co.th/storage/downloads/company-snapshot/ram-company-snapshot-fy2025-en.pdf" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Bangkok Chain Hospital (BCH)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.kaohooninternational.com/?p=578050" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Thonburi Healthcare Group (THG)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://ir.thg.co.th/en/financial-info/financial-highlights" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Chularat Hospital (CHG)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.kaohooninternational.com/?p=578053" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Vibhavadi Medical Center (VIBHA)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/bkk/VIBHA/financials/income-statement/" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Sikarin (SKR)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/bkk/SKR/financials/income-statement/" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Principal Capital (PRINC)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/PRINC/revenue" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Praram 9 Hospital (PR9)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.kaohooninternational.com/markets/577195" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>The Klinique Medical Clinic (KLINIQ)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/KLINIQ/financials" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Srivichaivejvivat (VIH)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/PRINC/revenue" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Thai Nakarin Hospital (TNH)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Rajthanee Hospital (RJH)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Patrangsit Healthcare Group (PHG)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Nonthavej Hospital (NTV)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/bkk/NTV/financials/income-statement/" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Wattanapat Hospital Trang (WPH)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Nakornthon Hospital (NKT)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://investor.nakornthon.com/en/financial-info/financial-highlights" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Master Style (Masterpiece Hospital)</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://simplywall.st/stocks/th/healthcare/set-master/master-style-shares/past" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Vimut Hospital</td>
+          <td>Thailand</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.inkl.com/news/vimut-reshapes-business-model" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Siloam International Hospitals</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td>CVC (with GIC, Temasek)</td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://market.bisnis.com/read/20260331/192/1963264/rs-siloam-silo-cetak-pendapatan-rp1284-triliun-pada-2025" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Medikaloka Hermina (HEAL)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://bcasekuritas.co.id/en/latest-news/news/medikaloka-hermina-raih-pendapatan-rp713-triliun-hingga-desember-2025" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Mitra Keluarga (MIKA)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://market.bisnis.com/read/20260331/192/1963160/mitra-keluarga-mika-cetak-laba-bersih-rp136-triliun-sepanjang-2025-tumbuh-1905" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Mayapada Hospital (SRAJ)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://market.bisnis.com/read/20260330/192/1962985/rs-mayapada-sraj-bukukan-rugi-jadi-rp199-miliar-pada-2025" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Primaya Hospital (PRAY)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://investasi.kontan.co.id/news/primaya-hospital-pray-catat-pendapatan-tumbuh-25-kuartal-i-2026-ini-pendorongnya" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Sarana Meditama Metropolitan (EMC Healthcare)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://bcasekuritas.co.id/en/latest-news/news/pendapatan-same-capai-rp186-triliun-hingga-desember-2025" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Bundamedik (BMHS)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://industri.kontan.co.id/news/bundamedik-bmhs-bukukan-pendapatan-rp-115-triliun-hingga-kuartal-iii-2025" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>JEC Eye Hospitals &amp; Clinics (JECX)</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://investasi.kontan.co.id/news/usai-ipo-jecx-genjot-ekspansi-dan-bidik-pendapatan-hingga-rp-1-triliun" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>St. Luke&#x27;s Medical Center</td>
+          <td>Philippines</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.philstar.com/business/2025/06/20/2451795/st-lukes-breaking-ground-p18-billion-paraaque-hospital" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>The Medical City</td>
+          <td>Philippines</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td>CVC Capital Partners Asia V</td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.themedicalcity.com/news/medical-city-poised-renewed-growth-welcomes-cvc-capital-partners-asia-v-new-investor" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Vinmec</td>
+          <td>Vietnam</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://cafef.vn/vinmec.html" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Hoan My Medical Corporation</td>
+          <td>Vietnam</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://doanhnhan.baophapluat.vn/sach-no-trai-phieu-chuoi-benh-vien-y-khoa-hoan-my-lai-gan-1-9-ty-dong-moi-ngay.html" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Tam Anh General Hospital system</td>
+          <td>Vietnam</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://thanhtra.com.vn/kinh-te/tai-chinh-ngan-hang/benh-vien-tam-anh-cua-dai-gia-nganh-duoc-ngo-chi-dung-kinh-doanh-dinh-dam-nhung-loi-nhuan-thap-kho-tin-191073.html" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Medical Saigon Group (Mắt Sài Gòn)</td>
+          <td>Vietnam</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td>KKR</td>
+          <td>None public <a href="https://vcci.com.vn/tin-tuc/quy-ngoai-lien-tuc-do-von-vao-benh-vien-viet-ma-y-te-vao-ky-soi-dong" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">1</td>
+          <td>Erha Clinic Group</td>
+          <td>Indonesia</td>
+          <td><span class="bucket-tag">No Signal</span></td>
+          <td><span style="color:#B8AC96;">—</span></td>
+          <td><span style="color:#B8AC96;">—</span> <a href="https://www.emis.com/php/company-profile/ID/PT_Erha_Clinic_Indonesia_en_12828466.html" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">0.5</td>
+          <td>FV Hospital (subsidiary of TMG)</td>
+          <td>Vietnam</td>
+          <td><span class="bucket-tag">Fully Exited</span></td>
+          <td>Quadria Capital (prior owner)</td>
+          <td>Exited: sold to TMG, completed Dec 2023 <a href="https://links.sgx.com/1.0.0/corporate-announcements/8L2GNQ1TE7EQSUPW/857935_TMG%20-%20FY2025%20Results%20Briefing.pdf" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+        <tr>
+          <td class="score-cell" style="color:#B8AC96;">0.5</td>
+          <td>Sunway Healthcare</td>
+          <td>Malaysia</td>
+          <td><span class="bucket-tag">Fully Exited</span></td>
+          <td>GIC</td>
+          <td>Exited: sold down at IPO (Mar 2026), final ~5% sold Oct 2026 (~3.75x) <a href="https://www.dealstreetasia.com/?p=476064" target="_blank" rel="noopener">source →</a></td>
+        </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div id="view-sponsors" class="view">
+        
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 9.0/10</span>
+        </div>
+        <h3>TPG</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>Asia OneHealthcare (A1Health) (Malaysia (+1 Vietnam))</span><span style="color:#1E1C18; font-weight:600;">9.0/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 5.0/10</span>
+        </div>
+        <h3>EQT</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>HMI Medical (Health Management International) (Singapore / Malaysia)</span><span style="color:#8A5A2B; font-weight:600;">5.0/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 3.4/10</span>
+        </div>
+        <h3>SeaTown</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>Foundation Healthcare (Singapore)</span><span style="color:#B8AC96; font-weight:600;">3.4/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">3 SEA healthcare holdings</span>
+          <span class="tag tag-meta">Highest score: 3.4/10</span>
+        </div>
+        <h3>KKR</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>Metro Pacific Health (MPH) (Philippines)</span><span style="color:#B8AC96; font-weight:600;">3.4/10</span></div><div class="kv"><span>Avisena Healthcare (Malaysia)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div><div class="kv"><span>Medical Saigon Group (Mắt Sài Gòn) (Vietnam)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 1.6/10</span>
+        </div>
+        <h3>Templewater</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>Tamarind Health (Singapore / Malaysia / Philippines / Vietnam (+ HK, China))</span><span style="color:#B8AC96; font-weight:600;">1.6/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 1/10</span>
+        </div>
+        <h3>CVC</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>Siloam International Hospitals (Indonesia)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 1/10</span>
+        </div>
+        <h3>CVC Capital Partners Asia V</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>The Medical City (Philippines)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 0.5/10</span>
+        </div>
+        <h3>Quadria Capital</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>FV Hospital (subsidiary of TMG) (Vietnam)</span><span style="color:#B8AC96; font-weight:600;">0.5/10</span></div></div>
+      </div>
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">1 SEA healthcare holding</span>
+          <span class="tag tag-meta">Highest score: 0.5/10</span>
+        </div>
+        <h3>GIC</h3>
+        <div style="margin-top: 10px;"><div class="kv"><span>Sunway Healthcare (Malaysia)</span><span style="color:#B8AC96; font-weight:600;">0.5/10</span></div></div>
+      </div>
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card dark">
+        <h3>Top 5 by score</h3>
+        <div class="kv"><span>Asia OneHealthcare (A1Health)</span><span style="color:#1E1C18; font-weight:700;">9.0/10</span></div><div class="kv"><span>HMI Medical (Health Management International)</span><span style="color:#8A5A2B; font-weight:700;">5.0/10</span></div><div class="kv"><span>Foundation Healthcare</span><span style="color:#B8AC96; font-weight:700;">3.4/10</span></div><div class="kv"><span>Metro Pacific Health (MPH)</span><span style="color:#B8AC96; font-weight:700;">3.4/10</span></div><div class="kv"><span>Tamarind Health</span><span style="color:#B8AC96; font-weight:700;">1.6/10</span></div>
+      </div>
+      <div class="sidebar-card">
+        <h3>Source data</h3>
+        <p style="font-size: 13px; color: var(--muted); margin: 0;">
+          Built from the user's own research workbook: "SEA Specialty Healthcare Entities (S$50m+ SEA revenue).xlsx" — 52 entities meeting the S$50m SEA-revenue threshold across SG/MY/TH/ID/PH/VN.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>
+    <strong>Methodology:</strong> score = status-bucket anchor (active process/dual-track=9, rumored exploration=6, partial exit overhang=5, soft forward signal=3, fresh PE entry=1, fully exited=0.5, no signal=1 baseline) + recency-decayed delta above baseline (full weight &lt;3mo, 60% at 3&ndash;12mo, 30% beyond or undated) + a +1 years-held modifier where PE-backed &ge;6 years, capped 0&ndash;10. Bucket/signal-age assignments are read and judged by hand (see healthcare/score_entities.py OVERRIDES), not keyword-detected — they will be extended as a weekly Factiva/news connector is built for this watchlist. This is analysis, not investment advice.
+  </p>
+</footer>
+
+<script>
+function showView(name) {
+  document.querySelectorAll('.view').forEach(function(v) { v.classList.remove('active'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b) { b.classList.remove('active'); });
+  document.getElementById('view-' + name).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+</body>
+</html>

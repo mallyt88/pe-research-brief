@@ -1,0 +1,284 @@
+"""
+Builds docs/healthcare.html from healthcare/entity_scores.json.
+
+Two views on one page (toggle buttons, no framework/JS dependency beyond
+inline vanilla JS): "Specialist Healthcare Entities" (all entities ranked
+by exit-likelihood score) and "Private Equity Sponsors" (same data
+grouped by sponsor, so you can see each PE firm's SEA healthcare book in
+one place).
+
+Run after healthcare/score_entities.py (which produces entity_scores.json).
+
+Usage:
+    python healthcare/score_entities.py
+    python healthcare/build_page.py
+"""
+
+import html
+import json
+import re
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SCORES_JSON = Path(__file__).resolve().parent / "entity_scores.json"
+OUTPUT_HTML = ROOT / "docs" / "healthcare.html"
+
+BUCKET_LABELS = {
+    "active_process": "Active / Dual-Track",
+    "rumored_exploration": "Rumored Exploration",
+    "partial_exit_overhang": "Partial Exit, Overhang",
+    "soft_forward_signal": "Soft Forward Signal",
+    "fresh_entry": "Fresh PE Entry",
+    "fully_exited": "Fully Exited",
+    "no_signal": "No Signal",
+}
+
+
+def sponsor_root(name: str) -> str:
+    """Normalize 'KKR (with GIC)' / 'KKR (minority, ~20-25%)' / 'KKR' -> 'KKR'."""
+    return re.sub(r"\s*\(.*$", "", name).strip()
+
+
+def score_color(score: float) -> str:
+    if score >= 7:
+        return "#1E1C18"
+    if score >= 4:
+        return "#8A5A2B"
+    return "#B8AC96"
+
+
+def esc(value) -> str:
+    return html.escape(str(value)) if value is not None else ""
+
+
+def entity_row_html(r: dict) -> str:
+    sig = esc(r["exit_signals"]) if r["exit_signals"] else '<span style="color:#B8AC96;">—</span>'
+    sponsor = esc(r["pe_sponsor"]) if r["pe_sponsor"] else '<span style="color:#B8AC96;">—</span>'
+    source = f'<a href="{esc(r["source"])}" target="_blank" rel="noopener">source →</a>' if r.get("source") else ""
+    return f"""
+        <tr>
+          <td class="score-cell" style="color:{score_color(r['score'])};">{r['score']}</td>
+          <td>{esc(r['entity'])}</td>
+          <td>{esc(r['country'])}</td>
+          <td><span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span></td>
+          <td>{sponsor}</td>
+          <td>{sig} {source}</td>
+        </tr>"""
+
+
+def sponsor_card_html(sponsor: str, rows: list) -> str:
+    rows_sorted = sorted(rows, key=lambda r: r["score"], reverse=True)
+    holdings = "".join(
+        f'<div class="kv"><span>{esc(r["entity"])} ({esc(r["country"])})</span>'
+        f'<span style="color:{score_color(r["score"])}; font-weight:600;">{r["score"]}/10</span></div>'
+        for r in rows_sorted
+    )
+    top_score = max(r["score"] for r in rows)
+    return f"""
+      <div class="card">
+        <div class="tags">
+          <span class="tag tag-meta">{len(rows)} SEA healthcare holding{"s" if len(rows) != 1 else ""}</span>
+          <span class="tag tag-meta">Highest score: {top_score}/10</span>
+        </div>
+        <h3>{esc(sponsor)}</h3>
+        <div style="margin-top: 10px;">{holdings}</div>
+      </div>"""
+
+
+def main():
+    results = json.loads(SCORES_JSON.read_text(encoding="utf-8"))
+    results_sorted = sorted(results, key=lambda r: r["score"], reverse=True)
+
+    top5 = results_sorted[:5]
+    top5_html = "".join(
+        f'<div class="kv"><span>{esc(r["entity"])}</span>'
+        f'<span style="color:{score_color(r["score"])}; font-weight:700;">{r["score"]}/10</span></div>'
+        for r in top5
+    )
+
+    entity_rows = "".join(entity_row_html(r) for r in results_sorted)
+
+    sponsor_groups = defaultdict(list)
+    for r in results:
+        if r["pe_sponsor"]:
+            sponsor_groups[sponsor_root(r["pe_sponsor"])].append(r)
+    sponsor_cards = "".join(
+        sponsor_card_html(name, rows)
+        for name, rows in sorted(sponsor_groups.items(), key=lambda kv: max(r["score"] for r in kv[1]), reverse=True)
+    )
+
+    active_count = sum(1 for r in results if r["bucket"] not in ("no_signal", "fully_exited"))
+
+    page = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmwatch — SEA Healthcare Exit Watch</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {{
+    --bg: #F4F2ED; --ink: #1E1C18; --accent: #8A5A2B; --accent-dark: #5F3C18;
+    --card-border: #E3DDCC; --muted: #847C6C; --body-text: #3A362E;
+    --card-tint: #F7F3E8; --tag-bg: #F0EBDB; --tag-text: #6B5A3A; --gold: #C9A876; --quiet: #D8CFBE;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{ margin: 0; font-family: 'Source Sans 3', system-ui, sans-serif; background: var(--bg); color: var(--ink); }}
+  a {{ color: var(--accent); text-decoration: none; }}
+  a:hover {{ color: var(--accent-dark); text-decoration: underline; }}
+  h1, h2, h3 {{ font-family: 'Source Serif 4', Georgia, serif; margin: 0; }}
+  .wrap {{ width: 100%; max-width: 1200px; margin: 0 auto; box-sizing: border-box; padding: 0 20px; }}
+  .topbar {{ width: 100%; background: var(--ink); }}
+  .topbar-inner {{ max-width: 1200px; margin: 0 auto; padding: 14px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }}
+  .brand {{ display: flex; align-items: baseline; gap: 10px; }}
+  .brand-name {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 20px; color: var(--bg); letter-spacing: 0.3px; }}
+  .brand-sub {{ font-size: 13px; color: var(--gold); }}
+  .nav {{ display: flex; gap: 24px; font-size: 14px; }}
+  .nav a {{ color: var(--quiet); }}
+  .masthead {{ padding: 40px 0 28px 0; }}
+  .masthead-row {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }}
+  .eyebrow {{ font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }}
+  h1 {{ font-size: 36px; }}
+  .meta {{ text-align: right; font-size: 14px; color: #5B564C; }}
+  .callout {{ background: var(--ink); border-radius: 4px; padding: 26px; margin: 28px 0; }}
+  .callout-label {{ font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }}
+  .callout p {{ font-size: 15px; line-height: 1.7; color: #EDE8DC; margin: 0 0 14px 0; }}
+  .callout p:last-child {{ margin-bottom: 0; }}
+  .tabs {{ display: flex; gap: 10px; margin-bottom: 24px; }}
+  .tab-btn {{ font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }}
+  .tab-btn.active {{ background: var(--ink); color: var(--bg); border-color: var(--ink); }}
+  .view {{ display: none; }}
+  .view.active {{ display: block; }}
+  table {{ width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; overflow: hidden; }}
+  thead th {{ text-align: left; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--card-tint); }}
+  tbody td {{ padding: 12px 14px; font-size: 14px; color: var(--body-text); border-bottom: 1px solid var(--card-border); vertical-align: top; }}
+  tbody tr:last-child td {{ border-bottom: none; }}
+  .score-cell {{ font-weight: 700; font-size: 16px; }}
+  .bucket-tag {{ font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 3px 8px; border-radius: 3px; border: 1px solid var(--card-border); white-space: nowrap; }}
+  .card {{ background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; margin-bottom: 18px; }}
+  .tags {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }}
+  .tag {{ font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }}
+  .tag-meta {{ background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--card-border); }}
+  .kv {{ display: flex; justify-content: space-between; gap: 10px; font-size: 14px; padding: 6px 0; border-bottom: 1px solid var(--card-tint); }}
+  .kv:last-child {{ border-bottom: none; }}
+  .sidebar-card {{ background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; margin-bottom: 20px; }}
+  .sidebar-card.dark {{ background: var(--ink); color: var(--bg); }}
+  .sidebar-card h3 {{ font-size: 16px; margin-bottom: 12px; }}
+  .sidebar-card.dark h3 {{ color: var(--bg); }}
+  .layout {{ display: flex; flex-wrap: wrap; gap: 32px; padding-bottom: 60px; }}
+  .main-col {{ flex: 999 1 640px; min-width: 0; overflow-x: auto; }}
+  .sidebar {{ flex: 1 1 260px; min-width: 240px; }}
+  footer {{ max-width: 1200px; margin: 20px auto 0 auto; padding: 20px 20px 40px 20px; border-top: 1px solid var(--card-border); }}
+  footer p {{ font-size: 12px; color: var(--muted); margin: 0; line-height: 1.6; }}
+  @media (max-width: 680px) {{ h1 {{ font-size: 26px; }} .meta {{ text-align: left; }} }}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="brand-name">Firmwatch</span>
+      <span class="brand-sub">Private Equity Intelligence</span>
+    </div>
+    <div class="nav">
+      <a href="index.html">PE Weekly Brief</a>
+      <a href="healthcare.html">Healthcare Exit Watch</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="masthead">
+    <div class="masthead-row">
+      <div>
+        <div class="eyebrow">SEA Healthcare Watchlist · Exit Likelihood</div>
+        <h1>Specialty Healthcare Entities: Who's Likely to Sell Next</h1>
+      </div>
+      <div class="meta">
+        <div>First build: 6 Dec 2026</div>
+        <div style="margin-top:4px;">{len(results)} entities tracked · {active_count} with a live signal</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div class="callout-label">How to read the score</div>
+    <p>
+      Score out of 10 estimates exit likelihood, not just PE hold-duration. It's driven primarily by what's actually been reported (an active sale process scores far higher than a long hold with no news), with years-held and signal recency as modifiers — not the other way round. See the methodology note in the footer for the full rule set.
+    </p>
+    <p>
+      Of {len(results)} entities, only 11 currently have an identified PE/financial sponsor; the other {len(results)-11} (listed strategics, founder-owned, conglomerate subsidiaries) sit at a flat baseline score until real news about them specifically appears — this list does not guess at succession risk or portfolio-review rumors it hasn't actually found.
+    </p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showView('entities')">Specialist Healthcare Clinics</button>
+    <button class="tab-btn" onclick="showView('sponsors')">Private Equity Sponsors</button>
+  </div>
+
+  <div class="layout">
+    <div class="main-col">
+
+      <div id="view-entities" class="view active">
+        <table>
+          <thead>
+            <tr>
+              <th>Score</th><th>Entity</th><th>Country</th><th>Status</th><th>PE Sponsor</th><th>Latest signal</th>
+            </tr>
+          </thead>
+          <tbody>
+            {entity_rows}
+          </tbody>
+        </table>
+      </div>
+
+      <div id="view-sponsors" class="view">
+        {sponsor_cards}
+      </div>
+
+    </div>
+
+    <div class="sidebar">
+      <div class="sidebar-card dark">
+        <h3>Top 5 by score</h3>
+        {top5_html}
+      </div>
+      <div class="sidebar-card">
+        <h3>Source data</h3>
+        <p style="font-size: 13px; color: var(--muted); margin: 0;">
+          Built from the user's own research workbook: "SEA Specialty Healthcare Entities (S$50m+ SEA revenue).xlsx" — 52 entities meeting the S$50m SEA-revenue threshold across SG/MY/TH/ID/PH/VN.
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>
+    <strong>Methodology:</strong> score = status-bucket anchor (active process/dual-track=9, rumored exploration=6, partial exit overhang=5, soft forward signal=3, fresh PE entry=1, fully exited=0.5, no signal=1 baseline) + recency-decayed delta above baseline (full weight &lt;3mo, 60% at 3&ndash;12mo, 30% beyond or undated) + a +1 years-held modifier where PE-backed &ge;6 years, capped 0&ndash;10. Bucket/signal-age assignments are read and judged by hand (see healthcare/score_entities.py OVERRIDES), not keyword-detected — they will be extended as a weekly Factiva/news connector is built for this watchlist. This is analysis, not investment advice.
+  </p>
+</footer>
+
+<script>
+function showView(name) {{
+  document.querySelectorAll('.view').forEach(function(v) {{ v.classList.remove('active'); }});
+  document.querySelectorAll('.tab-btn').forEach(function(b) {{ b.classList.remove('active'); }});
+  document.getElementById('view-' + name).classList.add('active');
+  event.target.classList.add('active');
+}}
+</script>
+
+</body>
+</html>
+"""
+
+    OUTPUT_HTML.write_text(page, encoding="utf-8")
+    print(f"Wrote {OUTPUT_HTML}")
+
+
+if __name__ == "__main__":
+    main()
