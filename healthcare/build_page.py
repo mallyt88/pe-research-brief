@@ -67,6 +67,30 @@ def entity_row_html(r: dict) -> str:
         </tr>"""
 
 
+def short_reason(text: str, limit: int = 150) -> str:
+    if not text:
+        return ""
+    first_sentence = re.split(r"(?<=[.!?])\s", text.strip(), maxsplit=1)[0]
+    if len(first_sentence) <= limit:
+        return first_sentence
+    return first_sentence[: limit - 1].rsplit(" ", 1)[0] + "…"
+
+
+def top5_card_html(rank: int, r: dict) -> str:
+    return f"""
+        <div class="rank-card">
+          <div class="rank-num">{rank}</div>
+          <div class="rank-body">
+            <div class="rank-head">
+              <h3>{esc(r['entity'])}</h3>
+              <div class="rank-score" style="color:{score_color(r['score'])};">{r['score']}<span class="rank-score-of">/10</span></div>
+            </div>
+            <div class="rank-meta">{esc(r['country'])} &middot; <span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span>{f" &middot; Sponsor: {esc(r['pe_sponsor'])}" if r['pe_sponsor'] else ""}</div>
+            <p class="rank-reason">{esc(short_reason(r['exit_signals']))}</p>
+          </div>
+        </div>"""
+
+
 def sponsor_card_html(sponsor: str, rows: list) -> str:
     rows_sorted = sorted(rows, key=lambda r: r["score"], reverse=True)
     holdings = "".join(
@@ -91,11 +115,7 @@ def main():
     results_sorted = sorted(results, key=lambda r: r["score"], reverse=True)
 
     top5 = results_sorted[:5]
-    top5_html = "".join(
-        f'<div class="kv"><span>{esc(r["entity"])}</span>'
-        f'<span style="color:{score_color(r["score"])}; font-weight:700;">{r["score"]}/10</span></div>'
-        for r in top5
-    )
+    top5_html = "".join(top5_card_html(i + 1, r) for i, r in enumerate(top5))
 
     entity_rows = "".join(entity_row_html(r) for r in results_sorted)
 
@@ -147,6 +167,20 @@ def main():
   .callout-label {{ font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }}
   .callout p {{ font-size: 15px; line-height: 1.7; color: #EDE8DC; margin: 0 0 14px 0; }}
   .callout p:last-child {{ margin-bottom: 0; }}
+  .top5-section {{ margin: 32px 0 40px 0; }}
+  .top5-heading {{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }}
+  .top5-heading h2 {{ font-size: 24px; }}
+  .top5-heading span {{ font-size: 13px; color: var(--muted); }}
+  .rank-card {{ display: flex; gap: 18px; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px 22px; margin-bottom: 12px; }}
+  .rank-num {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--quiet); width: 34px; flex: none; }}
+  .rank-body {{ flex: 1; min-width: 0; }}
+  .rank-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }}
+  .rank-head h3 {{ font-size: 19px; }}
+  .rank-score {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700; white-space: nowrap; }}
+  .rank-score-of {{ font-size: 14px; font-weight: 400; color: var(--muted); }}
+  .rank-meta {{ font-size: 13px; color: var(--muted); margin: 4px 0 8px 0; }}
+  .rank-reason {{ font-size: 14px; line-height: 1.5; color: var(--body-text); margin: 0; }}
+  .methodology-section {{ margin-top: 20px; }}
   .tabs {{ display: flex; gap: 10px; margin-bottom: 24px; }}
   .tab-btn {{ font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }}
   .tab-btn.active {{ background: var(--ink); color: var(--bg); border-color: var(--ink); }}
@@ -205,14 +239,12 @@ def main():
     </div>
   </div>
 
-  <div class="callout">
-    <div class="callout-label">How to read the score</div>
-    <p>
-      Score out of 10 estimates exit likelihood, not just PE hold-duration. It's driven primarily by what's actually been reported (an active sale process scores far higher than a long hold with no news), with years-held and signal recency as modifiers — not the other way round. See the methodology note in the footer for the full rule set.
-    </p>
-    <p>
-      Of {len(results)} entities, only 11 currently have an identified PE/financial sponsor; the other {len(results)-11} (listed strategics, founder-owned, conglomerate subsidiaries) sit at a flat baseline score until real news about them specifically appears — this list does not guess at succession risk or portfolio-review rumors it hasn't actually found.
-    </p>
+  <div class="top5-section">
+    <div class="top5-heading">
+      <h2>Top 5 Exit Candidates</h2>
+      <span>Ranked by exit-likelihood score · see methodology below</span>
+    </div>
+    {top5_html}
   </div>
 
   <div class="tabs">
@@ -244,8 +276,10 @@ def main():
 
     <div class="sidebar">
       <div class="sidebar-card dark">
-        <h3>Top 5 by score</h3>
-        {top5_html}
+        <h3>At a glance</h3>
+        <div class="kv"><span>Entities tracked</span><span style="color: var(--gold);">{len(results)}</span></div>
+        <div class="kv"><span>With a live signal</span><span style="color: var(--gold);">{active_count}</span></div>
+        <div class="kv" style="margin-bottom:0;"><span>PE/sponsor identified</span><span style="color: var(--gold);">11</span></div>
       </div>
       <div class="sidebar-card">
         <h3>Source data</h3>
@@ -253,6 +287,18 @@ def main():
           Built from the user's own research workbook: "SEA Specialty Healthcare Entities (S$50m+ SEA revenue).xlsx" — 52 entities meeting the S$50m SEA-revenue threshold across SG/MY/TH/ID/PH/VN.
         </p>
       </div>
+    </div>
+  </div>
+
+  <div class="methodology-section">
+    <div class="callout">
+      <div class="callout-label">How to read the score</div>
+      <p>
+        Score out of 10 estimates exit likelihood, not just PE hold-duration. It's driven primarily by what's actually been reported (an active sale process scores far higher than a long hold with no news), with years-held and signal recency as modifiers — not the other way round.
+      </p>
+      <p>
+        Of {len(results)} entities, only 11 currently have an identified PE/financial sponsor; the other {len(results)-11} (listed strategics, founder-owned, conglomerate subsidiaries) sit at a flat baseline score until real news about them specifically appears — this list does not guess at succession risk or portfolio-review rumors it hasn't actually found.
+      </p>
     </div>
   </div>
 </div>

@@ -35,6 +35,20 @@
   .callout-label { font-size: 12px; letter-spacing: 1px; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
   .callout p { font-size: 15px; line-height: 1.7; color: #EDE8DC; margin: 0 0 14px 0; }
   .callout p:last-child { margin-bottom: 0; }
+  .top5-section { margin: 32px 0 40px 0; }
+  .top5-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }
+  .top5-heading h2 { font-size: 24px; }
+  .top5-heading span { font-size: 13px; color: var(--muted); }
+  .rank-card { display: flex; gap: 18px; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px 22px; margin-bottom: 12px; }
+  .rank-num { font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--quiet); width: 34px; flex: none; }
+  .rank-body { flex: 1; min-width: 0; }
+  .rank-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }
+  .rank-head h3 { font-size: 19px; }
+  .rank-score { font-family: 'Source Serif 4', Georgia, serif; font-size: 24px; font-weight: 700; white-space: nowrap; }
+  .rank-score-of { font-size: 14px; font-weight: 400; color: var(--muted); }
+  .rank-meta { font-size: 13px; color: var(--muted); margin: 4px 0 8px 0; }
+  .rank-reason { font-size: 14px; line-height: 1.5; color: var(--body-text); margin: 0; }
+  .methodology-section { margin-top: 20px; }
   .tabs { display: flex; gap: 10px; margin-bottom: 24px; }
   .tab-btn { font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }
   .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -93,14 +107,67 @@
     </div>
   </div>
 
-  <div class="callout">
-    <div class="callout-label">How to read the score</div>
-    <p>
-      Score out of 10 estimates exit likelihood, not just PE hold-duration. It's driven primarily by what's actually been reported (an active sale process scores far higher than a long hold with no news), with years-held and signal recency as modifiers — not the other way round. See the methodology note in the footer for the full rule set.
-    </p>
-    <p>
-      Of 52 entities, only 11 currently have an identified PE/financial sponsor; the other 41 (listed strategics, founder-owned, conglomerate subsidiaries) sit at a flat baseline score until real news about them specifically appears — this list does not guess at succession risk or portfolio-review rumors it hasn't actually found.
-    </p>
+  <div class="top5-section">
+    <div class="top5-heading">
+      <h2>Top 5 Exit Candidates</h2>
+      <span>Ranked by exit-likelihood score · see methodology below</span>
+    </div>
+    
+        <div class="rank-card">
+          <div class="rank-num">1</div>
+          <div class="rank-body">
+            <div class="rank-head">
+              <h3>Asia OneHealthcare (A1Health)</h3>
+              <div class="rank-score" style="color:#1E1C18;">9.0<span class="rank-score-of">/10</span></div>
+            </div>
+            <div class="rank-meta">Malaysia (+1 Vietnam) &middot; <span class="bucket-tag">Active / Dual-Track</span> &middot; Sponsor: TPG (with Hong Leong)</div>
+            <p class="rank-reason">Draft IPO prospectus filed Oct 2026 (Bursa Malaysia), dual-track with a trade sale at ~MYR 30bn valuation — the most concrete, most recent signal in…</p>
+          </div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-num">2</div>
+          <div class="rank-body">
+            <div class="rank-head">
+              <h3>Metro Pacific Health (MPH)</h3>
+              <div class="rank-score" style="color:#8A5A2B;">5.8<span class="rank-score-of">/10</span></div>
+            </div>
+            <div class="rank-meta">Philippines &middot; <span class="bucket-tag">Active / Dual-Track</span> &middot; Sponsor: KKR (with GIC)</div>
+            <p class="rank-reason">KKR/GIC hired banks Sept 2024 to sell their 80% stake (~$3.2bn headline valuation).</p>
+          </div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-num">3</div>
+          <div class="rank-body">
+            <div class="rank-head">
+              <h3>HMI Medical (Health Management International)</h3>
+              <div class="rank-score" style="color:#8A5A2B;">5.0<span class="rank-score-of">/10</span></div>
+            </div>
+            <div class="rank-meta">Singapore / Malaysia &middot; <span class="bucket-tag">Rumored Exploration</span> &middot; Sponsor: EQT (Mid Market Asia III)</div>
+            <p class="rank-reason">EQT reportedly exploring a sale of its stake (~US$600m, WSJ) — reported, not a confirmed/launched process.</p>
+          </div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-num">4</div>
+          <div class="rank-body">
+            <div class="rank-head">
+              <h3>Foundation Healthcare</h3>
+              <div class="rank-score" style="color:#B8AC96;">3.4<span class="rank-score-of">/10</span></div>
+            </div>
+            <div class="rank-meta">Singapore &middot; <span class="bucket-tag">Partial Exit, Overhang</span> &middot; Sponsor: SeaTown (Temasek / Seviora)</div>
+            <p class="rank-reason">IPO&#x27;d Jul 2026 but only partial liquidity (S$242m raised) — SeaTown likely still holds a stake to sell down further over time.</p>
+          </div>
+        </div>
+        <div class="rank-card">
+          <div class="rank-num">5</div>
+          <div class="rank-body">
+            <div class="rank-head">
+              <h3>Tamarind Health</h3>
+              <div class="rank-score" style="color:#B8AC96;">1.6<span class="rank-score-of">/10</span></div>
+            </div>
+            <div class="rank-meta">Singapore / Malaysia / Philippines / Vietnam (+ HK, China) &middot; <span class="bucket-tag">Soft Forward Signal</span> &middot; Sponsor: Templewater (+ 65 Equity Partners)</div>
+            <p class="rank-reason">&quot;Combined group may consider an SGX listing&quot; reads as a sponsor&#x27;s long-range roadmap comment, not an active process — Templewater only entered in…</p>
+          </div>
+        </div>
   </div>
 
   <div class="tabs">
@@ -620,8 +687,10 @@
 
     <div class="sidebar">
       <div class="sidebar-card dark">
-        <h3>Top 5 by score</h3>
-        <div class="kv"><span>Asia OneHealthcare (A1Health)</span><span style="color:#1E1C18; font-weight:700;">9.0/10</span></div><div class="kv"><span>Metro Pacific Health (MPH)</span><span style="color:#8A5A2B; font-weight:700;">5.8/10</span></div><div class="kv"><span>HMI Medical (Health Management International)</span><span style="color:#8A5A2B; font-weight:700;">5.0/10</span></div><div class="kv"><span>Foundation Healthcare</span><span style="color:#B8AC96; font-weight:700;">3.4/10</span></div><div class="kv"><span>Tamarind Health</span><span style="color:#B8AC96; font-weight:700;">1.6/10</span></div>
+        <h3>At a glance</h3>
+        <div class="kv"><span>Entities tracked</span><span style="color: var(--gold);">52</span></div>
+        <div class="kv"><span>With a live signal</span><span style="color: var(--gold);">6</span></div>
+        <div class="kv" style="margin-bottom:0;"><span>PE/sponsor identified</span><span style="color: var(--gold);">11</span></div>
       </div>
       <div class="sidebar-card">
         <h3>Source data</h3>
@@ -629,6 +698,18 @@
           Built from the user's own research workbook: "SEA Specialty Healthcare Entities (S$50m+ SEA revenue).xlsx" — 52 entities meeting the S$50m SEA-revenue threshold across SG/MY/TH/ID/PH/VN.
         </p>
       </div>
+    </div>
+  </div>
+
+  <div class="methodology-section">
+    <div class="callout">
+      <div class="callout-label">How to read the score</div>
+      <p>
+        Score out of 10 estimates exit likelihood, not just PE hold-duration. It's driven primarily by what's actually been reported (an active sale process scores far higher than a long hold with no news), with years-held and signal recency as modifiers — not the other way round.
+      </p>
+      <p>
+        Of 52 entities, only 11 currently have an identified PE/financial sponsor; the other 41 (listed strategics, founder-owned, conglomerate subsidiaries) sit at a flat baseline score until real news about them specifically appears — this list does not guess at succession risk or portfolio-review rumors it hasn't actually found.
+      </p>
     </div>
   </div>
 </div>
