@@ -62,8 +62,8 @@ OVERRIDES = {
         "why": "Draft IPO prospectus filed Oct 2026 (Bursa Malaysia), dual-track with a trade sale at ~MYR 30bn valuation — the most concrete, most recent signal in the whole set.",
     },
     "Metro Pacific Health (MPH)": {
-        "bucket": "active_process", "signal_age_months": 13,
-        "why": "Sale process launched 2025 (Blackstone, TPG reported frontrunners), stalled Nov 2025 on price. Still structurally live — MPIC wants to buy back ~30% — but needs a fresh check; it's been over a year with no public update.",
+        "bucket": "active_process", "signal_age_months": 8,
+        "why": "KKR/GIC hired banks Sept 2024 to sell their 80% stake (~$3.2bn headline valuation). Bids came in below target through Nov 2025/Jan 2026, and the sale was formally postponed Apr 2026 over a valuation gap (KKR wanted ~20x EBITDA vs bids of 10-15x). MPIC still wants to buy an additional ~30%. No public update since Apr 2026 (~8 months) - paused on price, not dead, but needs reconfirmation.",
     },
     "HMI Medical (Health Management International)": {
         "bucket": "rumored_exploration", "signal_age_months": 9,
@@ -140,6 +140,15 @@ def main():
     results = []
     for _, row in df.iterrows():
         scoring = score_row(row["Entity"], row["PE / financial sponsor"], row["Years held"])
+        override = OVERRIDES.get(row["Entity"])
+        original_signal = None if pd.isna(row["Exit signals"]) else row["Exit signals"]
+        # Prefer the hand-researched override's reasoning for display, since
+        # it reflects the latest check (e.g. Metro Pacific Health's original
+        # "stalled Nov 2025" was superseded by confirmed Apr 2026 reporting);
+        # the raw spreadsheet text is kept in `original_exit_signal` so it's
+        # never silently lost, just not what's shown by default.
+        display_signal = override["why"] if override else original_signal
+
         results.append({
             "entity": row["Entity"],
             "country": row["Country"],
@@ -148,7 +157,8 @@ def main():
             "ownership": row["Ownership"],
             "pe_sponsor": None if pd.isna(row["PE / financial sponsor"]) else row["PE / financial sponsor"],
             "years_held": None if pd.isna(row["Years held"]) else int(row["Years held"]),
-            "exit_signals": None if pd.isna(row["Exit signals"]) else row["Exit signals"],
+            "exit_signals": display_signal,
+            "original_exit_signal": original_signal,
             "source": row["Source"],
             **scoring,
         })
