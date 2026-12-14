@@ -35,9 +35,35 @@ BUCKET_LABELS = {
 }
 
 
+FRESHNESS_LABELS = {
+    "fresh": "Fresh",
+    "aging": "Aging",
+    "stale": "Stale",
+    "static": "Unchanged",
+}
+
+# Sponsors that are also tracked on the main PE weekly brief (docs/index.html),
+# mapped to that page's anchor id - lets the two pages cross-link (Gap #3).
+FIRMWATCH_FIRMS = {
+    "TPG": "tpg",
+    "EQT": "eqt",
+    "SeaTown": "seatown",
+}
+
+
 def sponsor_root(name: str) -> str:
     """Normalize 'KKR (with GIC)' / 'KKR (minority, ~20-25%)' / 'KKR' -> 'KKR'."""
     return re.sub(r"\s*\(.*$", "", name).strip()
+
+
+def sponsor_slug(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
+
+
+def freshness_badge_html(r: dict) -> str:
+    tier = r.get("freshness", "static")
+    label = FRESHNESS_LABELS.get(tier, tier)
+    return f'<span class="freshness-badge {tier}">{label}</span>'
 
 
 def score_color(score: float) -> str:
@@ -56,12 +82,16 @@ def entity_row_html(r: dict) -> str:
     sig = esc(r["exit_signals"]) if r["exit_signals"] else '<span style="color:#B8AC96;">—</span>'
     sponsor = esc(r["pe_sponsor"]) if r["pe_sponsor"] else '<span style="color:#B8AC96;">—</span>'
     source = f'<a href="{esc(r["source"])}" target="_blank" rel="noopener">source →</a>' if r.get("source") else ""
+    firmwatch_anchor = FIRMWATCH_FIRMS.get(sponsor_root(r["pe_sponsor"])) if r["pe_sponsor"] else None
+    if firmwatch_anchor:
+        source += f' <a href="index.html#{firmwatch_anchor}">brief →</a>'
     return f"""
         <tr>
           <td class="score-cell" style="color:{score_color(r['score'])};">{r['score']}</td>
           <td>{esc(r['entity'])}</td>
           <td>{esc(r['country'])}</td>
           <td><span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span></td>
+          <td>{freshness_badge_html(r)}<div class="last-checked">Checked {esc(r['last_checked'])}</div></td>
           <td>{sponsor}</td>
           <td>{sig} {source}</td>
         </tr>"""
@@ -85,7 +115,7 @@ def top5_card_html(rank: int, r: dict) -> str:
               <h3>{esc(r['entity'])}</h3>
               <div class="rank-score" style="color:{score_color(r['score'])};">{r['score']}<span class="rank-score-of">/10</span></div>
             </div>
-            <div class="rank-meta">{esc(r['country'])} &middot; <span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span>{f" &middot; Sponsor: {esc(r['pe_sponsor'])}" if r['pe_sponsor'] else ""}</div>
+            <div class="rank-meta">{esc(r['country'])} &middot; <span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span>{f" &middot; Sponsor: {esc(r['pe_sponsor'])}" if r['pe_sponsor'] else ""} &middot; {freshness_badge_html(r)} <span class="last-checked">checked {esc(r['last_checked'])}</span></div>
             <p class="rank-reason">{esc(short_reason(r['exit_signals']))}</p>
           </div>
         </div>"""
@@ -99,14 +129,21 @@ def sponsor_card_html(sponsor: str, rows: list) -> str:
         for r in rows_sorted
     )
     top_score = max(r["score"] for r in rows)
+    firmwatch_anchor = FIRMWATCH_FIRMS.get(sponsor)
+    cross_link = (
+        f'<div class="cross-link"><a href="index.html#{firmwatch_anchor}">'
+        f'→ View {esc(sponsor)} on the PE Weekly Brief</a></div>'
+        if firmwatch_anchor else ""
+    )
     return f"""
-      <div class="card">
+      <div class="card" id="sponsor-{sponsor_slug(sponsor)}">
         <div class="tags">
           <span class="tag tag-meta">{len(rows)} SEA healthcare holding{"s" if len(rows) != 1 else ""}</span>
           <span class="tag tag-meta">Highest score: {top_score}/10</span>
         </div>
         <h3>{esc(sponsor)}</h3>
         <div style="margin-top: 10px;">{holdings}</div>
+        {cross_link}
       </div>"""
 
 
@@ -192,6 +229,13 @@ def main():
   tbody tr:last-child td {{ border-bottom: none; }}
   .score-cell {{ font-weight: 700; font-size: 16px; }}
   .bucket-tag {{ font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 3px 8px; border-radius: 3px; border: 1px solid var(--card-border); white-space: nowrap; }}
+  .freshness-badge {{ font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }}
+  .freshness-badge.fresh {{ background: var(--ink); color: var(--bg); }}
+  .freshness-badge.aging {{ background: var(--accent); color: #fff; }}
+  .freshness-badge.stale {{ background: #E3DDCC; color: var(--muted); }}
+  .freshness-badge.static {{ background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--card-border); }}
+  .last-checked {{ font-size: 11px; color: var(--muted); margin-top: 3px; }}
+  .cross-link {{ font-size: 13px; margin-top: 10px; }}
   .card {{ background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 22px; margin-bottom: 18px; }}
   .tags {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }}
   .tag {{ font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; padding: 4px 10px; border-radius: 3px; }}
@@ -233,7 +277,7 @@ def main():
         <h1>Specialty Healthcare Entities: Who's Likely to Sell Next</h1>
       </div>
       <div class="meta">
-        <div>First build: 6 Dec 2026</div>
+        <div>First built 6 Dec 2026 · last checked 14 Dec 2026</div>
         <div style="margin-top:4px;">{len(results)} entities tracked · {active_count} with a live signal</div>
       </div>
     </div>
@@ -248,8 +292,8 @@ def main():
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" onclick="showView('entities')">Specialist Healthcare Clinics</button>
-    <button class="tab-btn" onclick="showView('sponsors')">Private Equity Sponsors</button>
+    <button class="tab-btn active" id="tab-btn-entities" onclick="showView('entities')">Specialist Healthcare Clinics</button>
+    <button class="tab-btn" id="tab-btn-sponsors" onclick="showView('sponsors')">Private Equity Sponsors</button>
   </div>
 
   <div class="layout">
@@ -259,7 +303,7 @@ def main():
         <table>
           <thead>
             <tr>
-              <th>Score</th><th>Entity</th><th>Country</th><th>Status</th><th>PE Sponsor</th><th>Latest signal</th>
+              <th>Score</th><th>Entity</th><th>Country</th><th>Status</th><th>Freshness</th><th>PE Sponsor</th><th>Latest signal</th>
             </tr>
           </thead>
           <tbody>
@@ -314,8 +358,22 @@ function showView(name) {{
   document.querySelectorAll('.view').forEach(function(v) {{ v.classList.remove('active'); }});
   document.querySelectorAll('.tab-btn').forEach(function(b) {{ b.classList.remove('active'); }});
   document.getElementById('view-' + name).classList.add('active');
-  event.target.classList.add('active');
+  document.getElementById('tab-btn-' + name).classList.add('active');
 }}
+
+// Cross-link support (Gap #3): a link like healthcare.html#sponsor-tpg from
+// the main PE brief should land on the Sponsors tab, scrolled to that card,
+// not silently stay on the default Entities tab with a dead anchor.
+function routeToHash() {{
+  var hash = window.location.hash;
+  if (hash && hash.indexOf('#sponsor-') === 0) {{
+    showView('sponsors');
+    var target = document.getElementById(hash.slice(1));
+    if (target) {{ target.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }}
+  }}
+}}
+window.addEventListener('DOMContentLoaded', routeToHash);
+window.addEventListener('hashchange', routeToHash);
 </script>
 
 </body>

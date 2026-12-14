@@ -57,7 +57,14 @@
   .tag-stage { background: var(--ink); color: var(--bg); }
   .tag-meta { background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--card-border); }
   .card h3 { font-size: 21px; margin-bottom: 8px; }
-  .card .byline { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+  .card .byline { font-size: 13px; color: var(--muted); margin-bottom: 4px; }
+  .freshness-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .freshness-badge { font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 3px; }
+  .freshness-badge.fresh { background: var(--ink); color: var(--bg); }
+  .freshness-badge.aging { background: var(--accent); color: #fff; }
+  .freshness-badge.stale { background: var(--card-border); color: var(--muted); }
+  .last-checked { font-size: 12px; color: var(--muted); }
+  .cross-link { font-size: 13px; margin-top: 2px; }
   .card p { font-size: 15px; line-height: 1.6; color: var(--body-text); margin: 0 0 16px 0; }
   .sources-box { background: var(--card-tint); border-radius: 2px; padding: 14px 18px; }
   .sources-box .label { font-size: 11px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
@@ -116,7 +123,7 @@
         <h1>Private Equity in Southeast Asia</h1>
       </div>
       <div class="meta">
-        <div>Refreshed 6 Dec 2026</div>
+        <div>Refreshed 14 Dec 2026</div>
         <div style="margin-top:4px;">4 firms tracked · 1 open story · 1 fundraising note · 1 organizational change</div>
       </div>
     </div>
@@ -133,7 +140,7 @@
       </div>
 
       <!-- TPG -->
-      <div class="firm-block">
+      <div class="firm-block" id="tpg">
         <div class="firm-header">
           <h2>TPG Inc.</h2>
           <div class="sub">TPG Capital · Southeast Asia</div>
@@ -146,9 +153,14 @@
             <span class="tag tag-meta">TPG Capital</span>
           </div>
           <h3>Asia OneHealthcare: dual-track IPO + trade-sale process</h3>
-          <div class="byline">First reported 14 Oct 2026 · last update 31 Oct 2026 · no outcome yet as of 6 Dec 2026</div>
+          <div class="byline">First reported 14 Oct 2026 · last genuine development 31 Oct 2026</div>
+          <div class="freshness-row">
+            <span class="freshness-badge fresh">Fresh · ~6 weeks</span>
+            <span class="last-checked">Last checked: 14 Dec 2026 (reconfirmed, no change)</span>
+          </div>
+          <div class="cross-link"><a href="healthcare.html#sponsor-tpg">→ See Asia OneHealthcare's exit-likelihood score on the Healthcare Exit Watch</a></div>
           <p>
-            Asia OneHealthcare Bhd — TPG and Hong Leong Group's hospital group, 23 hospitals (22 Malaysia, 1 Vietnam) — filed a draft prospectus for a Bursa Malaysia listing of up to 4.38bn shares (3.86bn offer-for-sale, 521.1m new). FY26 net profit RM344.4mil, reversing an RM85.8mil loss. In parallel, IHH Healthcare is weighing a trade-sale bid against Blackstone, EQT and KKR. As of this week: prospectus still not registered, no bid result announced, no listing date confirmed.
+            Asia OneHealthcare Bhd — TPG and Hong Leong Group's hospital group, 23 hospitals (22 Malaysia, 1 Vietnam) — filed a draft prospectus for a Bursa Malaysia listing of up to 4.38bn shares (3.86bn offer-for-sale, 521.1m new). HSG (TPG's holding vehicle) would retain a 73.9% stake post-IPO if the over-allotment option isn't used. FY26 net profit RM344.4mil, reversing an RM85.8mil loss. In parallel, IHH Healthcare is weighing a trade-sale bid against Blackstone, EQT and KKR. As of this week: prospectus still not registered, no bid result announced; one report now points to a possible listing "as soon as March 2027" — still unconfirmed.
           </p>
           <div class="sources-box">
             <div class="label">Sources (4)</div>
@@ -168,6 +180,10 @@
           </div>
           <h3>TPG closes debut Asia growth fund at $1.3B</h3>
           <div class="byline">TNGlobal · 31 Oct 2026 · Advisor's Take generated automatically by this project's pipeline (scripts/write_advisor_take.py), not hand-written</div>
+          <div class="freshness-row">
+            <span class="freshness-badge fresh">Fresh · ~6 weeks</span>
+            <span class="last-checked">Last checked: 14 Dec 2026 (no follow-on reported)</span>
+          </div>
           <p>
             <strong>What it signals.</strong> The only source is a headline: TPG has closed a debut Asia growth fund at $1.3B. Two cautions before drawing conclusions — the headline doesn't say whether the fund is Southeast Asia-dedicated or pan-Asia, and sector/fund tags are unknown. Taken at face value, a first-time vehicle suggests TPG is carving out a dedicated growth-equity strategy — likely minority or structured positions in scaling companies — rather than relying on its larger buyout funds. At $1.3B it is mid-sized: expect cheque sizes that compete with regional growth investors rather than mega-cap buyout shops. Because this is firm-level dry powder, it says nothing yet about specific assets; the signal is future deal flow, more growth-stage competition for founder-led businesses.
           </p>
@@ -182,18 +198,20 @@
       </div>
 
       <!-- EQT -->
-      <div class="firm-block">
+      <div class="firm-block" id="eqt">
         <div class="firm-header">
           <h2>EQT AB</h2>
           <div class="sub">EQT Private Capital Asia (formerly BPEA) · Southeast Asia</div>
         </div>
         <div class="quiet-box">
           No new activity found for EQT in Southeast Asia this week. Still listed as a prospective bidder in TPG's Asia OneHealthcare trade-sale track (see above) — no change since 15 Oct.
+          <div class="last-checked" style="margin-top:8px;">Last checked: 14 Dec 2026</div>
+          <div class="cross-link"><a href="healthcare.html#sponsor-eqt">→ View EQT's SEA healthcare holdings on the Healthcare Exit Watch</a></div>
         </div>
       </div>
 
       <!-- SeaTown -->
-      <div class="firm-block">
+      <div class="firm-block" id="seatown">
         <div class="firm-header">
           <h2>SeaTown Holdings</h2>
           <div class="sub">Private Credit · Growth Equity · Southeast Asia</div>
@@ -206,6 +224,11 @@
           </div>
           <h3>Seviora Holdings to merge SeaTown into one platform with Azalea and Seviora Capital</h3>
           <div class="byline">Reported Oct 2026 (Mingtiandi, DealStreetAsia) · effective 1 Jan 2027</div>
+          <div class="freshness-row">
+            <span class="freshness-badge fresh">Fresh · ~8 weeks</span>
+            <span class="last-checked">Last checked: 14 Dec 2026</span>
+          </div>
+          <div class="cross-link"><a href="healthcare.html#sponsor-seatown">→ View SeaTown's SEA healthcare holdings on the Healthcare Exit Watch</a></div>
           <p>
             Temasek's Seviora Holdings plans to integrate three of its wholly-owned managers — SeaTown Holdings International, Azalea Investment Management, and Seviora Capital — into a single platform with one operating model, starting 1 Jan 2027. This is a parent-level restructuring of Temasek's asset-management arm, not a SeaTown deal or fund action — no change to SeaTown's existing holdings (e.g. Vinpearl, AddVita, Foundation Healthcare) is implied by this alone. Worth watching for: whether the merged entity changes SeaTown's deal-sourcing mandate, team, or branding once live.
           </p>
@@ -219,17 +242,19 @@
 
         <div class="quiet-box">
           No new deal activity this week beyond the organizational note above. Most recent known deal: a $255mil strategic investment in Vinpearl (Vietnam), reported 24 Jun 2026 — well outside this window.
+          <div class="last-checked" style="margin-top:8px;">Last checked: 14 Dec 2026</div>
         </div>
       </div>
 
       <!-- Platinum Equity -->
-      <div class="firm-block">
+      <div class="firm-block" id="platinum-equity">
         <div class="firm-header">
           <h2>Platinum Equity</h2>
           <div class="sub">Industrials & Manufacturing · Electronics · Southeast Asia</div>
         </div>
         <div class="quiet-box">
           No new activity found this week. Regional footprint has historically concentrated in Singapore electronics/manufacturing bolt-ons (PCI, Compart Systems) — both since divested.
+          <div class="last-checked" style="margin-top:8px;">Last checked: 14 Dec 2026</div>
         </div>
       </div>
 
@@ -298,10 +323,10 @@
 
           <div class="week">
             <div class="week-head">
-              <span class="range">Week of 23 Nov – 6 Dec 2026 (this week)</span>
+              <span class="range">Week of 23 Nov – 14 Dec 2026 (this week)</span>
               <span class="week-status quiet">Quiet</span>
             </div>
-            <div class="quiet-line">No new reporting found on this story (re-checked 6 Dec 2026). Prospectus still not registered; no bid outcome announced. Next real signal to watch for: SC registration, a listing date, or a trade-sale announcement.</div>
+            <div class="quiet-line">No new reporting found on this story (re-checked 14 Dec 2026). Prospectus still not registered; no bid outcome announced. One report now points to a possible listing "as soon as March 2027" — unconfirmed. Next real signal to watch for: SC registration, a listing date, or a trade-sale announcement.</div>
           </div>
 
         </div>

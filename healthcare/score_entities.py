@@ -92,6 +92,9 @@ OVERRIDES = {
 }
 
 
+BUILD_DATE = "2026-12-14"  # update this whenever the scorer is re-run with fresh research
+
+
 def decay_multiplier(months) -> float:
     if months is None:
         return 0.3
@@ -100,6 +103,19 @@ def decay_multiplier(months) -> float:
     if months <= 12:
         return 0.6
     return 0.3
+
+
+def freshness_tier(months) -> str:
+    """Same tiering as decay_multiplier, but as a label for display rather
+    than a score multiplier - this is what Gap #1 (staleness being invisible)
+    is meant to fix: a reader should see this, not have to infer it."""
+    if months is None:
+        return "stale"
+    if months < 3:
+        return "fresh"
+    if months <= 12:
+        return "aging"
+    return "stale"
 
 
 def score_row(entity: str, pe_sponsor, years_held) -> dict:
@@ -111,15 +127,18 @@ def score_row(entity: str, pe_sponsor, years_held) -> dict:
         if bucket in ("fully_exited", "fresh_entry"):
             score = anchor
             multiplier = None
+            freshness = "static"  # resolved/fixed status - "how old" doesn't apply
         else:
             delta = anchor - ANCHORS["no_signal"]
             multiplier = decay_multiplier(override["signal_age_months"])
             score = ANCHORS["no_signal"] + delta * multiplier
+            freshness = freshness_tier(override["signal_age_months"])
             if bucket in ("rumored_exploration", "soft_forward_signal") and pd.notna(years_held) and years_held >= 6:
                 score += 1
     else:
         bucket = "no_signal"
         multiplier = None
+        freshness = "static"  # no signal exists to age - this just means "unchecked/nothing found"
         score = ANCHORS["no_signal"]
         why = "No PE sponsor or public exit signal found in the source research." if pd.isna(pe_sponsor) \
             else "PE-backed but no exit signal reported yet."
@@ -131,6 +150,8 @@ def score_row(entity: str, pe_sponsor, years_held) -> dict:
         "bucket": bucket,
         "score": round(min(10, max(0, score)), 1),
         "why": why,
+        "freshness": freshness,
+        "last_checked": BUILD_DATE,
     }
 
 

@@ -12,7 +12,9 @@
     "source": "https://www.thestar.com.my/business/business-news/2026/10/30/asia-onehealthcare-files-listing-draft-prospectus",
     "bucket": "active_process",
     "score": 9.0,
-    "why": "Draft IPO prospectus filed Oct 2026 (Bursa Malaysia), dual-track with a trade sale at ~MYR 30bn valuation — the most concrete, most recent signal in the whole set."
+    "why": "Draft IPO prospectus filed Oct 2026 (Bursa Malaysia), dual-track with a trade sale at ~MYR 30bn valuation — the most concrete, most recent signal in the whole set.",
+    "freshness": "fresh",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Metro Pacific Health (MPH)",
@@ -27,7 +29,9 @@
     "source": "https://bilyonaryo.com/2024/08/26/metro-pacific-healths-2024-agenda-auggie-palisoc-aims-for-61-occupancy-four-new-hospitals/health/",
     "bucket": "active_process",
     "score": 5.8,
-    "why": "KKR/GIC hired banks Sept 2024 to sell their 80% stake (~$3.2bn headline valuation). Bids came in below target through Nov 2025/Jan 2026, and the sale was formally postponed Apr 2026 over a valuation gap (KKR wanted ~20x EBITDA vs bids of 10-15x). MPIC still wants to buy an additional ~30%. No public update since Apr 2026 (~8 months) - paused on price, not dead, but needs reconfirmation."
+    "why": "KKR/GIC hired banks Sept 2024 to sell their 80% stake (~$3.2bn headline valuation). Bids came in below target through Nov 2025/Jan 2026, and the sale was formally postponed Apr 2026 over a valuation gap (KKR wanted ~20x EBITDA vs bids of 10-15x). MPIC still wants to buy an additional ~30%. No public update since Apr 2026 (~8 months) - paused on price, not dead, but needs reconfirmation.",
+    "freshness": "aging",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "HMI Medical (Health Management International)",
@@ -42,7 +46,9 @@
     "source": "https://www.marketscreener.com/news/eqt-looks-to-sell-stake-in-singapore-healthcare-provider-for-roughly-600-million-update-ce7f5cd9da88f72d",
     "bucket": "rumored_exploration",
     "score": 5.0,
-    "why": "EQT reportedly exploring a sale of its stake (~US$600m, WSJ) — reported, not a confirmed/launched process."
+    "why": "EQT reportedly exploring a sale of its stake (~US$600m, WSJ) — reported, not a confirmed/launched process.",
+    "freshness": "aging",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Foundation Healthcare",
@@ -57,7 +63,9 @@
     "source": "https://www.biospectrumasia.com/article/pdf/28002",
     "bucket": "partial_exit_overhang",
     "score": 3.4,
-    "why": "IPO'd Jul 2026 but only partial liquidity (S$242m raised) — SeaTown likely still holds a stake to sell down further over time."
+    "why": "IPO'd Jul 2026 but only partial liquidity (S$242m raised) — SeaTown likely still holds a stake to sell down further over time.",
+    "freshness": "aging",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Tamarind Health",
@@ -72,7 +80,9 @@
     "source": "https://dealstreetasia.com/?p=424493",
     "bucket": "soft_forward_signal",
     "score": 1.6,
-    "why": "\"Combined group may consider an SGX listing\" reads as a sponsor's long-range roadmap comment, not an active process — Templewater only entered in 2025."
+    "why": "\"Combined group may consider an SGX listing\" reads as a sponsor's long-range roadmap comment, not an active process — Templewater only entered in 2025.",
+    "freshness": "stale",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "IHH Healthcare – Singapore ops",
@@ -87,7 +97,9 @@
     "source": "https://stockanalysis.com/quote/klse/IHH/financials/",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Raffles Medical Group",
@@ -102,7 +114,9 @@
     "source": "https://www.rafflesmedicalgroup.com/wp-content/uploads/2026/02/RafflesMedicalGroup_Media_Release_FY2025_Result_Announcement_23Feb2026.pdf",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Thomson Medical Group",
@@ -117,7 +131,9 @@
     "source": "https://links.sgx.com/1.0.0/corporate-announcements/3HFAEU35DM0VTWJ3/902381_TMG%20FY2026%20Results%20Press%20Release.pdf",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Q&M Dental Group",
@@ -132,7 +148,9 @@
     "source": "https://www-web.itiger.com/news/1137487598",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Singapore Medical Group",
@@ -147,7 +165,9 @@
     "source": "https://links.sgx.com/1.0.0/corporate-announcements/6XI22D42BR9DP05M/714872_AGM%20FY2021%20Presentation.pdf",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "ISEC Healthcare",
@@ -162,7 +182,9 @@
     "source": "https://quartr.com/events/isec-healthcare-40t-h2-2025_FTeY3Wto",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "TMC Life Sciences (subsidiary of TMG)",
@@ -177,7 +199,9 @@
     "source": "https://links.sgx.com/1.0.0/corporate-announcements/8L2GNQ1TE7EQSUPW/857935_TMG%20-%20FY2025%20Results%20Briefing.pdf",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "IHH Healthcare – Malaysia ops",
@@ -192,7 +216,9 @@
     "source": "https://stockanalysis.com/quote/klse/IHH/financials/",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "KPJ Healthcare",
@@ -207,7 +233,9 @@
     "source": "https://www.thestar.com.my/starpicks/2026/02/26/kpj-healthcare-bhd-reports-q4-fy2025-results-and-full-year-performance",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Avisena Healthcare",
@@ -222,7 +250,9 @@
     "source": "https://www.thestar.com.my/business/business-news/2026/09/04/kkr-to-invest-in-malaysia039s-avisena-healthcare-to-support-expansion",
     "bucket": "fresh_entry",
     "score": 1,
-    "why": "KKR's stake is a brand-new deal (Sept 2026) — a sponsor that just bought in is not about to sell."
+    "why": "KKR's stake is a brand-new deal (Sept 2026) — a sponsor that just bought in is not about to sell.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Bangkok Dusit Medical Services (BDMS)",
@@ -237,7 +267,9 @@
     "source": "https://quartr.com/events/bangkok-dusit-medical-services-pcl-bdms-q4-2025_FYgLzri3",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Bumrungrad Hospital",
@@ -252,7 +284,9 @@
     "source": "https://quartr.com/events/bumrungrad-hospital-pcl-bh-q4-2025_FYYBLrvm",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Ramkhamhaeng Hospital (RAM)",
@@ -267,7 +301,9 @@
     "source": "https://investor.ram-hosp.co.th/storage/downloads/company-snapshot/ram-company-snapshot-fy2025-en.pdf",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Bangkok Chain Hospital (BCH)",
@@ -282,7 +318,9 @@
     "source": "https://www.kaohooninternational.com/?p=578050",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Thonburi Healthcare Group (THG)",
@@ -297,7 +335,9 @@
     "source": "https://ir.thg.co.th/en/financial-info/financial-highlights",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Chularat Hospital (CHG)",
@@ -312,7 +352,9 @@
     "source": "https://www.kaohooninternational.com/?p=578053",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Vibhavadi Medical Center (VIBHA)",
@@ -327,7 +369,9 @@
     "source": "https://stockanalysis.com/quote/bkk/VIBHA/financials/income-statement/",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Sikarin (SKR)",
@@ -342,7 +386,9 @@
     "source": "https://stockanalysis.com/quote/bkk/SKR/financials/income-statement/",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Principal Capital (PRINC)",
@@ -357,7 +403,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/PRINC/revenue",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Praram 9 Hospital (PR9)",
@@ -372,7 +420,9 @@
     "source": "https://www.kaohooninternational.com/markets/577195",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "The Klinique Medical Clinic (KLINIQ)",
@@ -387,7 +437,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/KLINIQ/financials",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Srivichaivejvivat (VIH)",
@@ -402,7 +454,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/PRINC/revenue",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Thai Nakarin Hospital (TNH)",
@@ -417,7 +471,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Rajthanee Hospital (RJH)",
@@ -432,7 +488,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Patrangsit Healthcare Group (PHG)",
@@ -447,7 +505,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Nonthavej Hospital (NTV)",
@@ -462,7 +522,9 @@
     "source": "https://stockanalysis.com/quote/bkk/NTV/financials/income-statement/",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Wattanapat Hospital Trang (WPH)",
@@ -477,7 +539,9 @@
     "source": "https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Nakornthon Hospital (NKT)",
@@ -492,7 +556,9 @@
     "source": "https://investor.nakornthon.com/en/financial-info/financial-highlights",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Master Style (Masterpiece Hospital)",
@@ -507,7 +573,9 @@
     "source": "https://simplywall.st/stocks/th/healthcare/set-master/master-style-shares/past",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Vimut Hospital",
@@ -522,7 +590,9 @@
     "source": "https://www.inkl.com/news/vimut-reshapes-business-model",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Siloam International Hospitals",
@@ -537,7 +607,9 @@
     "source": "https://market.bisnis.com/read/20260331/192/1963264/rs-siloam-silo-cetak-pendapatan-rp1284-triliun-pada-2025",
     "bucket": "no_signal",
     "score": 1,
-    "why": "PE-backed but no exit signal reported yet."
+    "why": "PE-backed but no exit signal reported yet.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Medikaloka Hermina (HEAL)",
@@ -552,7 +624,9 @@
     "source": "https://bcasekuritas.co.id/en/latest-news/news/medikaloka-hermina-raih-pendapatan-rp713-triliun-hingga-desember-2025",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Mitra Keluarga (MIKA)",
@@ -567,7 +641,9 @@
     "source": "https://market.bisnis.com/read/20260331/192/1963160/mitra-keluarga-mika-cetak-laba-bersih-rp136-triliun-sepanjang-2025-tumbuh-1905",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Mayapada Hospital (SRAJ)",
@@ -582,7 +658,9 @@
     "source": "https://market.bisnis.com/read/20260330/192/1962985/rs-mayapada-sraj-bukukan-rugi-jadi-rp199-miliar-pada-2025",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Primaya Hospital (PRAY)",
@@ -597,7 +675,9 @@
     "source": "https://investasi.kontan.co.id/news/primaya-hospital-pray-catat-pendapatan-tumbuh-25-kuartal-i-2026-ini-pendorongnya",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Sarana Meditama Metropolitan (EMC Healthcare)",
@@ -612,7 +692,9 @@
     "source": "https://bcasekuritas.co.id/en/latest-news/news/pendapatan-same-capai-rp186-triliun-hingga-desember-2025",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Bundamedik (BMHS)",
@@ -627,7 +709,9 @@
     "source": "https://industri.kontan.co.id/news/bundamedik-bmhs-bukukan-pendapatan-rp-115-triliun-hingga-kuartal-iii-2025",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "JEC Eye Hospitals & Clinics (JECX)",
@@ -642,7 +726,9 @@
     "source": "https://investasi.kontan.co.id/news/usai-ipo-jecx-genjot-ekspansi-dan-bidik-pendapatan-hingga-rp-1-triliun",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "St. Luke's Medical Center",
@@ -657,7 +743,9 @@
     "source": "https://www.philstar.com/business/2025/06/20/2451795/st-lukes-breaking-ground-p18-billion-paraaque-hospital",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "The Medical City",
@@ -672,7 +760,9 @@
     "source": "https://www.themedicalcity.com/news/medical-city-poised-renewed-growth-welcomes-cvc-capital-partners-asia-v-new-investor",
     "bucket": "no_signal",
     "score": 1,
-    "why": "PE-backed but no exit signal reported yet."
+    "why": "PE-backed but no exit signal reported yet.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Vinmec",
@@ -687,7 +777,9 @@
     "source": "https://cafef.vn/vinmec.html",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Hoan My Medical Corporation",
@@ -702,7 +794,9 @@
     "source": "https://doanhnhan.baophapluat.vn/sach-no-trai-phieu-chuoi-benh-vien-y-khoa-hoan-my-lai-gan-1-9-ty-dong-moi-ngay.html",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Tam Anh General Hospital system",
@@ -717,7 +811,9 @@
     "source": "https://thanhtra.com.vn/kinh-te/tai-chinh-ngan-hang/benh-vien-tam-anh-cua-dai-gia-nganh-duoc-ngo-chi-dung-kinh-doanh-dinh-dam-nhung-loi-nhuan-thap-kho-tin-191073.html",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Medical Saigon Group (Mắt Sài Gòn)",
@@ -732,7 +828,9 @@
     "source": "https://vcci.com.vn/tin-tuc/quy-ngoai-lien-tuc-do-von-vao-benh-vien-viet-ma-y-te-vao-ky-soi-dong",
     "bucket": "no_signal",
     "score": 1,
-    "why": "PE-backed but no exit signal reported yet."
+    "why": "PE-backed but no exit signal reported yet.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Erha Clinic Group",
@@ -747,7 +845,9 @@
     "source": "https://www.emis.com/php/company-profile/ID/PT_Erha_Clinic_Indonesia_en_12828466.html",
     "bucket": "no_signal",
     "score": 1,
-    "why": "No PE sponsor or public exit signal found in the source research."
+    "why": "No PE sponsor or public exit signal found in the source research.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "FV Hospital (subsidiary of TMG)",
@@ -762,7 +862,9 @@
     "source": "https://links.sgx.com/1.0.0/corporate-announcements/8L2GNQ1TE7EQSUPW/857935_TMG%20-%20FY2025%20Results%20Briefing.pdf",
     "bucket": "fully_exited",
     "score": 0.5,
-    "why": "Quadria already sold to TMG, completed Dec 2023 — no PE overhang left."
+    "why": "Quadria already sold to TMG, completed Dec 2023 — no PE overhang left.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   },
   {
     "entity": "Sunway Healthcare",
@@ -777,6 +879,8 @@
     "source": "https://www.dealstreetasia.com/?p=476064",
     "bucket": "fully_exited",
     "score": 0.5,
-    "why": "GIC's final ~5% tranche sold at IPO, Oct 2026 — exit essentially complete."
+    "why": "GIC's final ~5% tranche sold at IPO, Oct 2026 — exit essentially complete.",
+    "freshness": "static",
+    "last_checked": "2026-12-14"
   }
 ]
