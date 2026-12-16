@@ -52,11 +52,6 @@
   .tabs { display: flex; gap: 10px; margin-bottom: 24px; }
   .tab-btn { font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }
   .tab-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  .subtabs { display: flex; gap: 8px; margin-bottom: 18px; }
-  .subtab-btn { font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--card-border); background: var(--card-tint); color: var(--body-text); cursor: pointer; }
-  .subtab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .subview { display: none; }
-  .subview.active { display: block; }
   .view { display: none; }
   .view.active { display: block; }
   table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; overflow: hidden; }
@@ -672,86 +667,7 @@
       </div>
 
       <div id="view-sponsors" class="view">
-
-        <div class="subtabs">
-          <button class="subtab-btn active" id="subtab-btn-year5" onclick="showSubView('year5')">Approaching Year 5 (2022 Entries)</button>
-          <button class="subtab-btn" id="subtab-btn-all" onclick="showSubView('all')">All Holdings</button>
-        </div>
-
-        <div id="subview-year5" class="subview active">
-          <div class="callout" style="margin: 0 0 20px 0;">
-            <div class="callout-label">Why this sub-page exists</div>
-            <p>
-              PE/growth sponsors commonly target a 4-7 year hold; deals entered in 2022 are now ~4 years in and entering the window where a 5th-year exit becomes plausible. This view is cross-sector, not limited to healthcare — it's scoped to the 4 PE firms this project tracks (TPG, EQT, SeaTown, Platinum Equity), any industry, Southeast Asia only. Each entry below was confirmed completed in 2022 and re-checked just now to confirm it hasn't been sold since.
-            </p>
-          </div>
-          
-      <div class="card">
-        <div class="tags">
-          <span class="tag tag-stage">TPG</span>
-          <span class="tag tag-meta">Vietnam</span>
-          <span class="tag tag-meta">Consumer / Retail-tech</span>
-        </div>
-        <h3>The CrownX (Masan Group retail/consumer-tech platform)</h3>
-        <div class="byline">Entered: Signed Dec 2021, final round closed ~Feb 2022 &middot; USD 350m (joint round with ADIA&#x27;s Platinum Orchid and SeaTown Master Fund)</div>
-        <p>Final capital-raising round for The CrownX, Masan Group&#x27;s consumer-retail platform; TPG, ADIA and SeaTown co-invested. Masan retained an 81.4% stake post-deal.</p>
-        <div class="sources-box">
-          <div class="label">Exit status</div>
-          <p style="margin:0 0 10px 0;">Still held - no exit found. Masan&#x27;s originally stated international IPO for The CrownX (targeted 2023-24) has since been dropped; latest reporting (Apr 2026) points to a domestic WinCommerce (a CrownX subsidiary) IPO planned for ~2028, not an exit of TPG/SeaTown&#x27;s CrownX stake itself.</p>
-          <div class="links"><a href="https://www.masangroup.com/news/The-CrownX-Announces-Final-Capital-Raising-Round-of-USD350-million-Partners-with-TPG-ADIA-and-SeaTown.html" target="_blank" rel="noopener">source →</a> <a href="https://media.dealstreetasia.com/stories/masan-to-list-consumer-unit-439838" target="_blank" rel="noopener">source →</a> </div>
-        </div>
-        <div class="cross-link"><a href="index.html#tpg">→ View TPG on the PE Weekly Brief</a></div>
-      </div>
-      <div class="card">
-        <div class="tags">
-          <span class="tag tag-stage">SeaTown</span>
-          <span class="tag tag-meta">Vietnam</span>
-          <span class="tag tag-meta">Consumer / Retail-tech</span>
-        </div>
-        <h3>The CrownX (Masan Group retail/consumer-tech platform)</h3>
-        <div class="byline">Entered: Signed Dec 2021, final round closed ~Feb 2022 &middot; USD 350m (joint round with TPG and ADIA&#x27;s Platinum Orchid)</div>
-        <p>Same round as TPG&#x27;s entry above - SeaTown Master Fund co-invested alongside TPG and ADIA.</p>
-        <div class="sources-box">
-          <div class="label">Exit status</div>
-          <p style="margin:0 0 10px 0;">Still held - no exit found. See TPG/CrownX entry for detail.</p>
-          <div class="links"><a href="https://www.masangroup.com/news/The-CrownX-Announces-Final-Capital-Raising-Round-of-USD350-million-Partners-with-TPG-ADIA-and-SeaTown.html" target="_blank" rel="noopener">source →</a> </div>
-        </div>
-        <div class="cross-link"><a href="index.html#seatown">→ View SeaTown on the PE Weekly Brief</a></div>
-      </div>
-      <div class="card">
-        <div class="tags">
-          <span class="tag tag-stage">SeaTown</span>
-          <span class="tag tag-meta">Vietnam</span>
-          <span class="tag tag-meta">E-commerce / Technology</span>
-        </div>
-        <h3>OnPoint Holdings (e-commerce enabler)</h3>
-        <div class="byline">Entered: Aug 2022 &middot; USD 35-50m Series B (reported figures vary by source)</div>
-        <p>SeaTown led OnPoint&#x27;s Series B round, described as the largest private investment in SEA&#x27;s e-commerce-enabler space at the time. Minority/growth stake, not a full buyout.</p>
-        <div class="sources-box">
-          <div class="label">Exit status</div>
-          <p style="margin:0 0 10px 0;">Still held - no exit found. OnPoint itself acquired a Thai company (CREA) in 2024, which is OnPoint expanding, not SeaTown exiting.</p>
-          <div class="links"><a href="https://www.allenandgledhill.com/vn/perspectives/articles/22276/us-50-million-investment-in-onpoint-holdings-pte-limited-by-seatown-holdings-international-pte-ltd" target="_blank" rel="noopener">source →</a> <a href="https://www.avcj.com/avcj/news/3027215/seatown-invests-usd50m-in-vietnam-e-commerce-enabler" target="_blank" rel="noopener">source →</a> </div>
-        </div>
-        <div class="cross-link"><a href="index.html#seatown">→ View SeaTown on the PE Weekly Brief</a></div>
-      </div>
-          
-      <div class="quiet-box" style="margin-bottom: 12px;">
-        <strong>EQT</strong>: No confirmed 2022 Southeast Asia portfolio-company acquisition found. EQT&#x27;s major 2022 event (completing its takeover of Baring Private Equity Asia, Oct 2022) was a corporate/asset-manager combination, not a portfolio-company deal, so it doesn&#x27;t count as a holding to track for resale. <a href="index.html#eqt">→ view on PE Weekly Brief</a>
-      </div>
-      <div class="quiet-box" style="margin-bottom: 12px;">
-        <strong>Platinum Equity</strong>: No confirmed 2022 Southeast Asia acquisition found. Closest 2022 deal found (Hop Lun) is Hong Kong-headquartered, outside this project&#x27;s SEA scope.
-      </div>
-          <h3 style="margin: 20px 0 4px 0; font-size: 15px; color: var(--muted);">Considered and excluded</h3>
-      <div class="quiet-box" style="margin-bottom: 12px;">
-        <strong>TPG — International Medical University / IMU (ex-IHH Healthcare education arm)</strong> (excluded): Agreement signed Jun 2022 but completion (unconditional) was Mar 2023, per IHH&#x27;s own SGX filing - that&#x27;s ~3 years ago, not 4, so it falls outside this window rather than being a 2022 deal.
-      </div>
-      <div class="quiet-box" style="margin-bottom: 12px;">
-        <strong>TPG — iNova Pharmaceuticals</strong> (excluded): Completed Oct 2022, but iNova is Australia-headquartered (APAC consumer healthcare, expanding into SEA as a stated plan, not a SEA-domiciled company) - excluded as outside this project&#x27;s SEA-entity scope, same rule used throughout this project.
-      </div>
-        </div>
-
-        <div id="subview-all" class="subview">
-          
+        
       <div class="card" id="sponsor-tpg">
         <div class="tags">
           <span class="tag tag-meta">1 SEA healthcare holding</span>
@@ -833,8 +749,6 @@
         <div style="margin-top: 10px;"><div class="kv"><span>Sunway Healthcare (Malaysia)</span><span style="color:#B8AC96; font-weight:600;">0.5/10</span></div></div>
         
       </div>
-        </div>
-
       </div>
 
     </div>
@@ -882,22 +796,13 @@ function showView(name) {
   document.getElementById('tab-btn-' + name).classList.add('active');
 }
 
-function showSubView(name) {
-  document.querySelectorAll('.subview').forEach(function(v) { v.classList.remove('active'); });
-  document.querySelectorAll('.subtab-btn').forEach(function(b) { b.classList.remove('active'); });
-  document.getElementById('subview-' + name).classList.add('active');
-  document.getElementById('subtab-btn-' + name).classList.add('active');
-}
-
 // Cross-link support (Gap #3): a link like healthcare.html#sponsor-tpg from
-// the main PE brief should land on the Sponsors tab > All Holdings sub-tab
-// (that's where the sponsor cards with these ids live), scrolled to the
-// right card, not silently stay on the default Entities tab with a dead anchor.
+// the main PE brief should land on the Sponsors tab, scrolled to the right
+// card, not silently stay on the default Entities tab with a dead anchor.
 function routeToHash() {
   var hash = window.location.hash;
   if (hash && hash.indexOf('#sponsor-') === 0) {
     showView('sponsors');
-    showSubView('all');
     var target = document.getElementById(hash.slice(1));
     if (target) { target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   }

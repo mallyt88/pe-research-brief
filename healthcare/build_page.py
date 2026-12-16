@@ -1,17 +1,16 @@
 """
-Builds docs/healthcare.html from healthcare/entity_scores.json and
-healthcare/year5_watch.json.
+Builds docs/healthcare.html from healthcare/entity_scores.json.
 
-Two top-level tabs: "Specialist Healthcare Clinics" (industry-specific -
-all tracked entities ranked by exit-likelihood score, unchanged) and
-"Private Equity Sponsors", which itself has two sub-tabs:
-  - "Approaching Year 5 (2022 Entries)": cross-sector, not healthcare-only
-    - every confirmed, completed 2022 Southeast Asia deal by the 4 PE
-    firms this project tracks (TPG, EQT, SeaTown, Platinum Equity),
-    verified as still held (no exit found), on the thesis that a 4-7yr
-    PE hold period means 2022 entries are now entering 5th-year-exit
-    territory. See healthcare/year5_watch.json for the research.
-  - "All Holdings": the original full sponsor view (healthcare only).
+Two views on one page (toggle buttons, no framework/JS dependency beyond
+inline vanilla JS): "Specialist Healthcare Entities" (all entities ranked
+by exit-likelihood score) and "Private Equity Sponsors" (same data
+grouped by sponsor, so you can see each PE firm's SEA healthcare book in
+one place).
+
+Note: the "Approaching Year 5 (2022 Entries)" cross-sector hold-period
+radar (healthcare/year5_watch.json) was tried here first, then moved to
+docs/index.html (the PE Weekly Brief) instead, since that data is
+cross-sector, not healthcare-specific, and fits that page better.
 
 Run after healthcare/score_entities.py (which produces entity_scores.json).
 
@@ -28,7 +27,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCORES_JSON = Path(__file__).resolve().parent / "entity_scores.json"
-YEAR5_JSON = Path(__file__).resolve().parent / "year5_watch.json"
 OUTPUT_HTML = ROOT / "docs" / "healthcare.html"
 
 BUCKET_LABELS = {
@@ -128,51 +126,6 @@ def top5_card_html(rank: int, r: dict) -> str:
         </div>"""
 
 
-def year5_entry_html(e: dict) -> str:
-    sources = "".join(
-        f'<a href="{esc(s)}" target="_blank" rel="noopener">source →</a> '
-        for s in e.get("sources", [])
-    )
-    firmwatch_anchor = FIRMWATCH_FIRMS.get(e["firm"])
-    cross_link = (
-        f'<div class="cross-link"><a href="index.html#{firmwatch_anchor}">→ View {esc(e["firm"])} on the PE Weekly Brief</a></div>'
-        if firmwatch_anchor else ""
-    )
-    return f"""
-      <div class="card">
-        <div class="tags">
-          <span class="tag tag-stage">{esc(e['firm'])}</span>
-          <span class="tag tag-meta">{esc(e['country'])}</span>
-          <span class="tag tag-meta">{esc(e['sector'])}</span>
-        </div>
-        <h3>{esc(e['entity'])}</h3>
-        <div class="byline">Entered: {esc(e['entry_date'])} &middot; {esc(e['deal_size'])}</div>
-        <p>{esc(e['description'])}</p>
-        <div class="sources-box">
-          <div class="label">Exit status</div>
-          <p style="margin:0 0 10px 0;">{esc(e['exit_status'])}</p>
-          <div class="links">{sources}</div>
-        </div>
-        {cross_link}
-      </div>"""
-
-
-def year5_excluded_html(e: dict) -> str:
-    return f"""
-      <div class="quiet-box" style="margin-bottom: 12px;">
-        <strong>{esc(e['firm'])} — {esc(e['entity'])}</strong> (excluded): {esc(e['why_excluded'])}
-      </div>"""
-
-
-def year5_no_deal_html(e: dict) -> str:
-    firmwatch_anchor = FIRMWATCH_FIRMS.get(e["firm"])
-    link = f' <a href="index.html#{firmwatch_anchor}">→ view on PE Weekly Brief</a>' if firmwatch_anchor else ""
-    return f"""
-      <div class="quiet-box" style="margin-bottom: 12px;">
-        <strong>{esc(e['firm'])}</strong>: {esc(e['note'])}{link}
-      </div>"""
-
-
 def sponsor_card_html(sponsor: str, rows: list) -> str:
     rows_sorted = sorted(rows, key=lambda r: r["score"], reverse=True)
     holdings = "".join(
@@ -218,11 +171,6 @@ def main():
     )
 
     active_count = sum(1 for r in results if r["bucket"] not in ("no_signal", "fully_exited"))
-
-    year5 = json.loads(YEAR5_JSON.read_text(encoding="utf-8"))
-    year5_entries_html = "".join(year5_entry_html(e) for e in year5["entries"])
-    year5_excluded_html_block = "".join(year5_excluded_html(e) for e in year5.get("borderline_excluded", []))
-    year5_no_deal_html_block = "".join(year5_no_deal_html(e) for e in year5.get("no_deal_found", []))
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -278,11 +226,6 @@ def main():
   .tabs {{ display: flex; gap: 10px; margin-bottom: 24px; }}
   .tab-btn {{ font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }}
   .tab-btn.active {{ background: var(--ink); color: var(--bg); border-color: var(--ink); }}
-  .subtabs {{ display: flex; gap: 8px; margin-bottom: 18px; }}
-  .subtab-btn {{ font-family: 'Source Sans 3', sans-serif; font-size: 13px; font-weight: 600; padding: 8px 14px; border-radius: 4px; border: 1px solid var(--card-border); background: var(--card-tint); color: var(--body-text); cursor: pointer; }}
-  .subtab-btn.active {{ background: var(--accent); color: #fff; border-color: var(--accent); }}
-  .subview {{ display: none; }}
-  .subview.active {{ display: block; }}
   .view {{ display: none; }}
   .view.active {{ display: block; }}
   table {{ width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; overflow: hidden; }}
@@ -375,28 +318,7 @@ def main():
       </div>
 
       <div id="view-sponsors" class="view">
-
-        <div class="subtabs">
-          <button class="subtab-btn active" id="subtab-btn-year5" onclick="showSubView('year5')">Approaching Year 5 (2022 Entries)</button>
-          <button class="subtab-btn" id="subtab-btn-all" onclick="showSubView('all')">All Holdings</button>
-        </div>
-
-        <div id="subview-year5" class="subview active">
-          <div class="callout" style="margin: 0 0 20px 0;">
-            <div class="callout-label">Why this sub-page exists</div>
-            <p>
-              {esc(year5["thesis"])} This view is cross-sector, not limited to healthcare — it's scoped to the 4 PE firms this project tracks (TPG, EQT, SeaTown, Platinum Equity), any industry, Southeast Asia only. Each entry below was confirmed completed in 2022 and re-checked just now to confirm it hasn't been sold since.
-            </p>
-          </div>
-          {year5_entries_html}
-          {year5_no_deal_html_block}
-          {f'<h3 style="margin: 20px 0 4px 0; font-size: 15px; color: var(--muted);">Considered and excluded</h3>' + year5_excluded_html_block if year5_excluded_html_block else ""}
-        </div>
-
-        <div id="subview-all" class="subview">
-          {sponsor_cards}
-        </div>
-
+        {sponsor_cards}
       </div>
 
     </div>
@@ -444,22 +366,13 @@ function showView(name) {{
   document.getElementById('tab-btn-' + name).classList.add('active');
 }}
 
-function showSubView(name) {{
-  document.querySelectorAll('.subview').forEach(function(v) {{ v.classList.remove('active'); }});
-  document.querySelectorAll('.subtab-btn').forEach(function(b) {{ b.classList.remove('active'); }});
-  document.getElementById('subview-' + name).classList.add('active');
-  document.getElementById('subtab-btn-' + name).classList.add('active');
-}}
-
 // Cross-link support (Gap #3): a link like healthcare.html#sponsor-tpg from
-// the main PE brief should land on the Sponsors tab > All Holdings sub-tab
-// (that's where the sponsor cards with these ids live), scrolled to the
-// right card, not silently stay on the default Entities tab with a dead anchor.
+// the main PE brief should land on the Sponsors tab, scrolled to the right
+// card, not silently stay on the default Entities tab with a dead anchor.
 function routeToHash() {{
   var hash = window.location.hash;
   if (hash && hash.indexOf('#sponsor-') === 0) {{
     showView('sponsors');
-    showSubView('all');
     var target = document.getElementById(hash.slice(1));
     if (target) {{ target.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }}
   }}
