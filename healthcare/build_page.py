@@ -27,6 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SCORES_JSON = Path(__file__).resolve().parent / "entity_scores.json"
+TRENDS_JSON = Path(__file__).resolve().parent / "trends.json"
 OUTPUT_HTML = ROOT / "docs" / "healthcare.html"
 
 BUCKET_LABELS = {
@@ -65,6 +66,41 @@ def sponsor_slug(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
 
+def trend_badge_html(entity_name: str, entity_tags: dict, clusters_by_id: dict) -> str:
+    cluster_id = entity_tags.get(entity_name)
+    if not cluster_id:
+        return ""
+    cluster = clusters_by_id.get(cluster_id)
+    if not cluster:
+        return ""
+    return f'<a href="#trend-{esc(cluster_id)}" class="trend-badge">{esc(cluster["name"])}</a>'
+
+
+def trend_cluster_html(cluster: dict, entity_tags: dict) -> str:
+    examples = "".join(
+        f'<li>{esc(ex["text"])} '
+        + (f'<a href="{esc(ex["source"])}" target="_blank" rel="noopener">source →</a>' if ex.get("source") else "")
+        + "</li>"
+        for ex in cluster.get("examples", [])
+    )
+    tagged_entities = [name for name, cid in entity_tags.items() if cid == cluster["id"]]
+    tracked = (
+        '<div class="last-checked" style="margin-top:10px;">Tracked entities in this cluster: '
+        + ", ".join(esc(n) for n in tagged_entities) + "</div>"
+        if tagged_entities else
+        '<div class="last-checked" style="margin-top:10px;">Geography/macro theme - not mapped to a single tracked entity.</div>'
+    )
+    rank_note = f'<span class="tag tag-meta">{esc(cluster["rank_note"])}</span>' if cluster.get("rank_note") else ""
+    return f"""
+      <div class="card" id="trend-{esc(cluster['id'])}">
+        <div class="tags">{rank_note}</div>
+        <h3>{esc(cluster['name'])}</h3>
+        <p>{esc(cluster['summary'])}</p>
+        <ul style="font-size: 14px; line-height: 1.6; color: var(--body-text); margin: 0 0 10px 0; padding-left: 18px;">{examples}</ul>
+        {tracked}
+      </div>"""
+
+
 def freshness_badge_html(r: dict) -> str:
     tier = r.get("freshness", "static")
     label = FRESHNESS_LABELS.get(tier, tier)
@@ -83,19 +119,20 @@ def esc(value) -> str:
     return html.escape(str(value)) if value is not None else ""
 
 
-def entity_row_html(r: dict) -> str:
+def entity_row_html(r: dict, entity_tags: dict, clusters_by_id: dict) -> str:
     sig = esc(r["exit_signals"]) if r["exit_signals"] else '<span style="color:#B8AC96;">—</span>'
     sponsor = esc(r["pe_sponsor"]) if r["pe_sponsor"] else '<span style="color:#B8AC96;">—</span>'
     source = f'<a href="{esc(r["source"])}" target="_blank" rel="noopener">source →</a>' if r.get("source") else ""
     firmwatch_anchor = FIRMWATCH_FIRMS.get(sponsor_root(r["pe_sponsor"])) if r["pe_sponsor"] else None
     if firmwatch_anchor:
         source += f' <a href="index.html#{firmwatch_anchor}">brief →</a>'
+    trend = trend_badge_html(r["entity"], entity_tags, clusters_by_id)
     return f"""
         <tr>
           <td class="score-cell" style="color:{score_color(r['score'])};">{r['score']}</td>
           <td>{esc(r['entity'])}</td>
           <td>{esc(r['country'])}</td>
-          <td><span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span></td>
+          <td><span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span>{f'<br>{trend}' if trend else ''}</td>
           <td>{freshness_badge_html(r)}<div class="last-checked">Checked {esc(r['last_checked'])}</div></td>
           <td>{sponsor}</td>
           <td>{sig} {source}</td>
@@ -111,7 +148,8 @@ def short_reason(text: str, limit: int = 150) -> str:
     return first_sentence[: limit - 1].rsplit(" ", 1)[0] + "…"
 
 
-def top5_card_html(rank: int, r: dict) -> str:
+def top5_card_html(rank: int, r: dict, entity_tags: dict, clusters_by_id: dict) -> str:
+    trend = trend_badge_html(r["entity"], entity_tags, clusters_by_id)
     return f"""
         <div class="rank-card">
           <div class="rank-num">{rank}</div>
@@ -120,7 +158,7 @@ def top5_card_html(rank: int, r: dict) -> str:
               <h3>{esc(r['entity'])}</h3>
               <div class="rank-score" style="color:{score_color(r['score'])};">{r['score']}<span class="rank-score-of">/10</span></div>
             </div>
-            <div class="rank-meta">{esc(r['country'])} &middot; <span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span>{f" &middot; Sponsor: {esc(r['pe_sponsor'])}" if r['pe_sponsor'] else ""} &middot; {freshness_badge_html(r)} <span class="last-checked">checked {esc(r['last_checked'])}</span></div>
+            <div class="rank-meta">{esc(r['country'])} &middot; <span class="bucket-tag">{BUCKET_LABELS.get(r['bucket'], r['bucket'])}</span>{f" &middot; Sponsor: {esc(r['pe_sponsor'])}" if r['pe_sponsor'] else ""} &middot; {freshness_badge_html(r)} <span class="last-checked">checked {esc(r['last_checked'])}</span>{f' &middot; {trend}' if trend else ''}</div>
             <p class="rank-reason">{esc(short_reason(r['exit_signals']))}</p>
           </div>
         </div>"""
@@ -156,10 +194,14 @@ def main():
     results = json.loads(SCORES_JSON.read_text(encoding="utf-8"))
     results_sorted = sorted(results, key=lambda r: r["score"], reverse=True)
 
-    top5 = results_sorted[:5]
-    top5_html = "".join(top5_card_html(i + 1, r) for i, r in enumerate(top5))
+    trends = json.loads(TRENDS_JSON.read_text(encoding="utf-8"))
+    entity_tags = trends["entity_tags"]
+    clusters_by_id = {c["id"]: c for c in trends["clusters"]}
 
-    entity_rows = "".join(entity_row_html(r) for r in results_sorted)
+    top5 = results_sorted[:5]
+    top5_html = "".join(top5_card_html(i + 1, r, entity_tags, clusters_by_id) for i, r in enumerate(top5))
+
+    entity_rows = "".join(entity_row_html(r, entity_tags, clusters_by_id) for r in results_sorted)
 
     sponsor_groups = defaultdict(list)
     for r in results:
@@ -171,6 +213,13 @@ def main():
     )
 
     active_count = sum(1 for r in results if r["bucket"] not in ("no_signal", "fully_exited"))
+
+    trend_clusters_html = "".join(trend_cluster_html(c, entity_tags) for c in trends["clusters"])
+    drivers_rows = "".join(
+        f"<tr><td>{esc(d['driver'])}</td><td style=\"text-align:center;\">{'&uarr;' if d['direction']=='up' else '&darr;'}</td><td>{esc(d['evidence'])}</td></tr>"
+        for d in trends["drivers"]
+    )
+    next_trends_html = "".join(f"<li style='margin-bottom:8px;'>{esc(t)}</li>" for t in trends["next_trends"])
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -234,6 +283,11 @@ def main():
   tbody tr:last-child td {{ border-bottom: none; }}
   .score-cell {{ font-weight: 700; font-size: 16px; }}
   .bucket-tag {{ font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 3px 8px; border-radius: 3px; border: 1px solid var(--card-border); white-space: nowrap; }}
+  .trend-badge {{ display: inline-block; font-size: 10px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 3px; white-space: nowrap; margin-top: 4px; }}
+  .trend-badge:hover {{ background: var(--accent-dark); color: #fff; text-decoration: none; }}
+  .drivers-table {{ width: 100%; border-collapse: collapse; font-size: 13px; margin: 10px 0 20px 0; }}
+  .drivers-table th {{ text-align: left; padding: 8px 10px; background: var(--card-tint); border-bottom: 2px solid var(--ink); font-size: 11px; text-transform: uppercase; color: var(--muted); }}
+  .drivers-table td {{ padding: 8px 10px; border-bottom: 1px solid var(--card-border); vertical-align: top; }}
   .freshness-badge {{ font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }}
   .freshness-badge.fresh {{ background: var(--ink); color: var(--bg); }}
   .freshness-badge.aging {{ background: var(--accent); color: #fff; }}
@@ -299,6 +353,7 @@ def main():
   <div class="tabs">
     <button class="tab-btn active" id="tab-btn-entities" onclick="showView('entities')">Specialist Healthcare Clinics</button>
     <button class="tab-btn" id="tab-btn-sponsors" onclick="showView('sponsors')">Private Equity Sponsors</button>
+    <button class="tab-btn" id="tab-btn-trends" onclick="showView('trends')">Market Trends</button>
   </div>
 
   <div class="layout">
@@ -319,6 +374,30 @@ def main():
 
       <div id="view-sponsors" class="view">
         {sponsor_cards}
+      </div>
+
+      <div id="view-trends" class="view">
+        <div class="callout" style="margin-bottom: 20px;">
+          <div class="callout-label">SEA Healthcare Transaction Trends ({esc(trends["window_label"])})</div>
+          <p>
+            Six trend clusters drawn from real deal flow, not a guess. Entities tagged with a trend badge elsewhere on this page link back here. Two clusters (Vietnam re-opening, digital-health cooling) are geography/macro themes that don't map onto a single tracked entity.
+          </p>
+        </div>
+
+        {trend_clusters_html}
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">If running a regression: likely drivers</h3>
+          <table class="drivers-table">
+            <thead><tr><th>Driver</th><th>Dir.</th><th>Evidence</th></tr></thead>
+            <tbody>{drivers_rows}</tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Next 5 trends to watch</h3>
+          <ol style="font-size: 14px; line-height: 1.6; color: var(--body-text); margin: 0; padding-left: 18px;">{next_trends_html}</ol>
+        </div>
       </div>
 
     </div>
@@ -366,16 +445,22 @@ function showView(name) {{
   document.getElementById('tab-btn-' + name).classList.add('active');
 }}
 
-// Cross-link support (Gap #3): a link like healthcare.html#sponsor-tpg from
-// the main PE brief should land on the Sponsors tab, scrolled to the right
-// card, not silently stay on the default Entities tab with a dead anchor.
+// Cross-link support (Gap #3, and the trend badges above): a link to
+// #sponsor-tpg or #trend-ipo-exit-wave needs to switch to the tab that
+// actually contains that element before scrolling to it, since a hidden
+// .view (display:none) can't be scrolled into visibly and its tab won't
+// highlight as active just because the browser jumped the URL hash.
 function routeToHash() {{
   var hash = window.location.hash;
   if (hash && hash.indexOf('#sponsor-') === 0) {{
     showView('sponsors');
-    var target = document.getElementById(hash.slice(1));
-    if (target) {{ target.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }}
+  }} else if (hash && hash.indexOf('#trend-') === 0) {{
+    showView('trends');
+  }} else {{
+    return;
   }}
+  var target = document.getElementById(hash.slice(1));
+  if (target) {{ target.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }}
 }}
 window.addEventListener('DOMContentLoaded', routeToHash);
 window.addEventListener('hashchange', routeToHash);
