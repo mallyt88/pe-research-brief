@@ -325,6 +325,7 @@ def main():
   .brand-sub {{ font-size: 13px; color: var(--gold); }}
   .nav {{ display: flex; gap: 24px; font-size: 14px; }}
   .nav a {{ color: var(--quiet); }}
+  .nav a.nav-active {{ color: var(--gold); font-weight: 700; border-bottom: 2px solid var(--gold); padding-bottom: 2px; }}
   .masthead {{ padding: 40px 0 28px 0; }}
   .masthead-row {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 20px; }}
   .eyebrow {{ font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }}
@@ -338,7 +339,10 @@ def main():
   .top5-heading {{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 10px; margin-bottom: 18px; }}
   .top5-heading h2 {{ font-size: 24px; }}
   .top5-heading span {{ font-size: 13px; color: var(--muted); }}
-  .rank-card {{ display: flex; gap: 18px; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px 22px; margin-bottom: 12px; }}
+  .rank-card {{ display: flex; gap: 18px; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; padding: 20px 22px; margin-bottom: 12px; transition: box-shadow 0.15s ease, border-color 0.15s ease; }}
+  .rank-card:hover {{ box-shadow: 0 2px 10px rgba(30,28,24,0.08); border-color: var(--gold); }}
+  .card {{ transition: box-shadow 0.15s ease; }}
+  tbody tr:hover td {{ background: var(--card-tint); }}
   .rank-num {{ font-family: 'Source Serif 4', Georgia, serif; font-size: 28px; font-weight: 600; color: var(--quiet); width: 34px; flex: none; }}
   .rank-body {{ flex: 1; min-width: 0; }}
   .rank-head {{ display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; }}
@@ -349,15 +353,27 @@ def main():
   .rank-reason {{ font-size: 14px; line-height: 1.5; color: var(--body-text); margin: 0; }}
   .methodology-section {{ margin-top: 20px; }}
   .tabs {{ display: flex; gap: 10px; margin-bottom: 24px; }}
-  .tab-btn {{ font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; }}
+  .tab-btn {{ font-family: 'Source Sans 3', sans-serif; font-size: 14px; font-weight: 600; padding: 10px 18px; border-radius: 4px; border: 1px solid var(--card-border); background: #fff; color: var(--body-text); cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }}
+  .tab-btn:hover {{ border-color: var(--accent); }}
   .tab-btn.active {{ background: var(--ink); color: var(--bg); border-color: var(--ink); }}
+  .tab-btn.active:hover {{ border-color: var(--ink); }}
   .view {{ display: none; }}
   .view.active {{ display: block; }}
   table {{ width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--card-border); border-radius: 4px; overflow: hidden; }}
+  .table-scroll {{ position: relative; overflow-x: auto; border-radius: 4px; }}
+  .table-scroll table {{ min-width: 760px; }}
+  .table-scroll::after {{ content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 28px; background: linear-gradient(to right, transparent, rgba(255,255,255,0.95)); pointer-events: none; }}
+  .scroll-hint {{ display: none; font-size: 12px; color: var(--muted); margin-bottom: 8px; }}
+  @media (max-width: 760px) {{
+    .scroll-hint {{ display: block; }}
+  }}
+  .matrix-scroll {{ overflow-x: auto; }}
+  .matrix-scroll svg {{ min-width: 620px; }}
   thead th {{ text-align: left; font-size: 12px; letter-spacing: 0.5px; text-transform: uppercase; color: var(--muted); padding: 12px 14px; border-bottom: 2px solid var(--ink); background: var(--card-tint); }}
   tbody td {{ padding: 12px 14px; font-size: 14px; color: var(--body-text); border-bottom: 1px solid var(--card-border); vertical-align: top; }}
   tbody tr:last-child td {{ border-bottom: none; }}
-  .score-cell {{ font-weight: 700; font-size: 16px; }}
+  .score-cell {{ font-weight: 700; font-size: 16px; text-align: right; }}
+  .num-cell {{ text-align: right; }}
   .bucket-tag {{ font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--tag-bg); color: var(--tag-text); padding: 3px 8px; border-radius: 3px; border: 1px solid var(--card-border); white-space: nowrap; }}
   .trend-badge {{ display: inline-block; font-size: 10px; letter-spacing: 0.3px; text-transform: uppercase; background: var(--accent); color: #fff; padding: 2px 7px; border-radius: 3px; white-space: nowrap; margin-top: 4px; }}
   .trend-badge:hover {{ background: var(--accent-dark); color: #fff; text-decoration: none; }}
@@ -367,7 +383,7 @@ def main():
   .freshness-badge {{ font-size: 10px; letter-spacing: 0.5px; text-transform: uppercase; font-weight: 700; padding: 2px 8px; border-radius: 3px; white-space: nowrap; }}
   .freshness-badge.fresh {{ background: var(--ink); color: var(--bg); }}
   .freshness-badge.aging {{ background: var(--accent); color: #fff; }}
-  .freshness-badge.stale {{ background: #E3DDCC; color: var(--muted); }}
+  .freshness-badge.stale {{ background: #E3DDCC; color: var(--ink); }}
   .freshness-badge.static {{ background: var(--tag-bg); color: var(--tag-text); border: 1px solid var(--card-border); }}
   .last-checked {{ font-size: 11px; color: var(--muted); margin-top: 3px; }}
   .cross-link {{ font-size: 13px; margin-top: 10px; }}
@@ -399,7 +415,7 @@ def main():
     </div>
     <div class="nav">
       <a href="index.html">Sponsors</a>
-      <a href="healthcare.html">Industries</a>
+      <a href="healthcare.html" class="nav-active">Industries</a>
     </div>
   </div>
 </div>
@@ -427,15 +443,18 @@ def main():
     </div>
 
     <div class="card">
-      {matrix_svg}
+      <div class="scroll-hint">&larr; Scroll to see the full chart &rarr;</div>
+      <div class="matrix-scroll">
+        {matrix_svg}
+      </div>
     </div>
 
     <div class="card">
       <h3 style="margin-bottom: 10px; font-size: 15px;">Basis for each point</h3>
       <table class="drivers-table">
-        <thead><tr><th>Entity</th><th>Years held</th><th>Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
+        <thead><tr><th>Entity</th><th style="text-align:right;">Years held</th><th style="text-align:right;">Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
         <tbody>
-          {"".join(f'<tr><td>{esc(p["entity"])}</td><td>{p["years_held"]}y</td><td>${p["deal_size_usd_m"]}m</td><td>{esc(p["confidence"])}</td><td>{esc(p["basis"])}</td></tr>' for p in matrix["points"])}
+          {"".join(f'<tr><td>{esc(p["entity"])}</td><td class="num-cell">{p["years_held"]}y</td><td class="num-cell">${p["deal_size_usd_m"]}m</td><td>{esc(p["confidence"])}</td><td>{esc(p["basis"])}</td></tr>' for p in matrix["points"])}
         </tbody>
       </table>
     </div>
@@ -468,16 +487,19 @@ def main():
     <div class="main-col">
 
       <div id="view-targets" class="view active">
-        <table>
-          <thead>
-            <tr>
-              <th>Score</th><th>Entity</th><th>Country</th><th>Status</th><th>Freshness</th><th>PE Sponsor</th><th>Latest signal</th>
-            </tr>
-          </thead>
-          <tbody>
-            {entity_rows}
-          </tbody>
-        </table>
+        <div class="scroll-hint">&larr; Scroll to see all columns &rarr;</div>
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th style="text-align:right;">Score</th><th>Entity</th><th>Country</th><th>Status</th><th>Freshness</th><th>PE Sponsor</th><th>Latest signal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {entity_rows}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div id="view-trends" class="view">
