@@ -418,6 +418,39 @@ def main():
     </div>
   </div>
 
+  <div class="matrix-section" style="margin-bottom: 36px;">
+    <div class="callout" style="margin-bottom: 20px;">
+      <div class="callout-label">Hold Age × Deal Size</div>
+      <p>
+        Scoped to PE-backed entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
+      </p>
+    </div>
+
+    <div class="card">
+      {matrix_svg}
+    </div>
+
+    <div class="card">
+      <h3 style="margin-bottom: 10px; font-size: 15px;">Basis for each point</h3>
+      <table class="drivers-table">
+        <thead><tr><th>Entity</th><th>Years held</th><th>Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
+        <tbody>
+          {"".join(f'<tr><td>{esc(p["entity"])}</td><td>{p["years_held"]}y</td><td>${p["deal_size_usd_m"]}m</td><td>{esc(p["confidence"])}</td><td>{esc(p["basis"])}</td></tr>' for p in matrix["points"])}
+        </tbody>
+      </table>
+    </div>
+
+    <div class="quiet-box" style="margin-bottom: 12px;">
+      <strong>Not plotted - no usable deal-size basis:</strong>
+      <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_no_data_html}</ul>
+    </div>
+
+    <div class="quiet-box">
+      <strong>Excluded from scope:</strong>
+      <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_excluded_html}</ul>
+    </div>
+  </div>
+
   <div class="top5-section">
     <div class="top5-heading">
       <h2>Top 5 Exit Candidates</h2>
@@ -445,37 +478,6 @@ def main():
             {entity_rows}
           </tbody>
         </table>
-
-        <div class="callout" style="margin: 28px 0 20px 0;">
-          <div class="callout-label">Hold Age × Deal Size</div>
-          <p>
-            Same question as the table above (who's likely to sell), a different lens. Scoped to PE-backed entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
-          </p>
-        </div>
-
-        <div class="card">
-          {matrix_svg}
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom: 10px; font-size: 15px;">Basis for each point</h3>
-          <table class="drivers-table">
-            <thead><tr><th>Entity</th><th>Years held</th><th>Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
-            <tbody>
-              {"".join(f'<tr><td>{esc(p["entity"])}</td><td>{p["years_held"]}y</td><td>${p["deal_size_usd_m"]}m</td><td>{esc(p["confidence"])}</td><td>{esc(p["basis"])}</td></tr>' for p in matrix["points"])}
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quiet-box" style="margin-bottom: 12px;">
-          <strong>Not plotted - no usable deal-size basis:</strong>
-          <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_no_data_html}</ul>
-        </div>
-
-        <div class="quiet-box">
-          <strong>Excluded from scope:</strong>
-          <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_excluded_html}</ul>
-        </div>
       </div>
 
       <div id="view-trends" class="view">
