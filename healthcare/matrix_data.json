@@ -1,0 +1,71 @@
+{
+  "note": "Hold-age x deal-size matrix. Scoped to PE-backed healthcare entities that are CURRENTLY still held (excludes FV Hospital, which Quadria already fully exited). Deal size figures are read from the source workbook's 'Deal size at entry' column where sourced, or estimated where flagged - never silently guessed. Two entities (The Medical City, Medical Saigon Group) have zero usable deal-size basis even for an estimate and are listed separately, not plotted.",
+  "aged_threshold_years": 4,
+  "aged_threshold_note": "Matches this project's 4-7yr PE hold-period thesis used elsewhere (see docs/index.html's Approaching Year 5 tab) - not a data-derived median.",
+  "size_threshold_usd_m": 400,
+  "points": [
+    {
+      "entity": "Asia OneHealthcare (A1Health)",
+      "years_held": 7,
+      "deal_size_usd_m": 1200,
+      "confidence": "reported",
+      "basis": "~US$1.2bn for 17 Columbia Asia hospitals, TPG's original 2019 entry"
+    },
+    {
+      "entity": "Siloam International Hospitals",
+      "years_held": 2,
+      "deal_size_usd_m": 1030,
+      "confidence": "reported",
+      "basis": "IDR 16.68tn (~US$1.03bn) for 5.85bn shares from Lippo, Sept 2024, CVC-led consortium"
+    },
+    {
+      "entity": "Metro Pacific Health (MPH)",
+      "years_held": 7,
+      "deal_size_usd_m": 630,
+      "confidence": "reported",
+      "basis": "PHP 35.3bn (equity + exchangeable bonds), KKR/GIC's 2019 entry"
+    },
+    {
+      "entity": "HMI Medical (Health Management International)",
+      "years_held": 7,
+      "deal_size_usd_m": 452,
+      "confidence": "reported",
+      "basis": "Take-private valued HMI at S$611m (S$0.73/share) - EQT's 2019 entry"
+    },
+    {
+      "entity": "Tamarind Health",
+      "years_held": 1,
+      "deal_size_usd_m": 448,
+      "confidence": "estimated",
+      "basis": "TalkMed take-private at S$606m (S$0.456/share) - this is one component of the Templewater-controlled group, not Tamarind's total deal size"
+    },
+    {
+      "entity": "Avisena Healthcare",
+      "years_held": 0,
+      "deal_size_usd_m": 320,
+      "confidence": "estimated",
+      "basis": "KKR's actual stake price is undisclosed; bidding reportedly valued the whole company at ~MYR 1.5bn (~US$320m), used here as a rough proxy"
+    },
+    {
+      "entity": "Sunway Healthcare",
+      "years_held": 5,
+      "deal_size_usd_m": 180,
+      "confidence": "reported",
+      "basis": "GIC's specific stake: 16% for MYR 750m (~US$180m) - this is GIC's check size, not the whole company's value, and the position is now mostly exited via the 2026 IPO"
+    },
+    {
+      "entity": "Foundation Healthcare",
+      "years_held": 3,
+      "deal_size_usd_m": 110,
+      "confidence": "estimated",
+      "basis": "~US$110m total raised, per CB Insights - unconfirmed"
+    }
+  ],
+  "no_data": [
+    { "entity": "The Medical City", "why": "Deal size undisclosed with no comparable basis found to even estimate from" },
+    { "entity": "Medical Saigon Group (Mắt Sài Gòn)", "why": "Deal size undisclosed with no comparable basis found to even estimate from" }
+  ],
+  "excluded": [
+    { "entity": "FV Hospital (subsidiary of TMG)", "why": "Quadria already fully exited this (sold to TMG, completed Dec 2023) - no longer a currently PE-owned asset" }
+  ]
+}

@@ -21,6 +21,7 @@ Usage:
 
 import html
 import json
+import math
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -28,6 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCORES_JSON = Path(__file__).resolve().parent / "entity_scores.json"
 TRENDS_JSON = Path(__file__).resolve().parent / "trends.json"
+MATRIX_JSON = Path(__file__).resolve().parent / "matrix_data.json"
 OUTPUT_HTML = ROOT / "docs" / "healthcare.html"
 
 BUCKET_LABELS = {
@@ -117,6 +119,71 @@ def score_color(score: float) -> str:
 
 def esc(value) -> str:
     return html.escape(str(value)) if value is not None else ""
+
+
+def build_matrix_svg(matrix: dict) -> str:
+    """Hold-age (x) x deal-size (y, log scale) scatter, as plain inline SVG -
+    no charting library, consistent with this project's zero-dependency
+    pages. Filled dots = reported deal size; hollow dots = estimated."""
+    plot_x0, plot_x1 = 90, 660
+    plot_y0, plot_y1 = 30, 400
+    x_max_years = 8
+    y_min, y_max = 70, 1500  # USD millions, log scale
+
+    def x_px(years):
+        return plot_x0 + (years / x_max_years) * (plot_x1 - plot_x0)
+
+    def y_px(deal_size_m):
+        frac = (math.log10(deal_size_m) - math.log10(y_min)) / (math.log10(y_max) - math.log10(y_min))
+        return plot_y1 - frac * (plot_y1 - plot_y0)
+
+    aged_x = x_px(matrix["aged_threshold_years"])
+    size_y = y_px(matrix["size_threshold_usd_m"])
+
+    parts = [
+        f'<svg viewBox="0 0 740 460" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; font-family: \'Source Sans 3\', sans-serif;">',
+        # Quadrant tints
+        f'<rect x="{aged_x}" y="{plot_y0}" width="{plot_x1-aged_x}" height="{size_y-plot_y0}" fill="#F0EBDB" opacity="0.6"/>',
+        # Axes
+        f'<line x1="{plot_x0}" y1="{plot_y0}" x2="{plot_x0}" y2="{plot_y1}" stroke="#1E1C18" stroke-width="1.5"/>',
+        f'<line x1="{plot_x0}" y1="{plot_y1}" x2="{plot_x1}" y2="{plot_y1}" stroke="#1E1C18" stroke-width="1.5"/>',
+        # Quadrant divider lines
+        f'<line x1="{aged_x}" y1="{plot_y0}" x2="{aged_x}" y2="{plot_y1}" stroke="#B8AC96" stroke-width="1" stroke-dasharray="4 3"/>',
+        f'<line x1="{plot_x0}" y1="{size_y}" x2="{plot_x1}" y2="{size_y}" stroke="#B8AC96" stroke-width="1" stroke-dasharray="4 3"/>',
+    ]
+
+    # X-axis ticks (years)
+    for yr in range(0, x_max_years + 1, 2):
+        xp = x_px(yr)
+        parts.append(f'<line x1="{xp}" y1="{plot_y1}" x2="{xp}" y2="{plot_y1+5}" stroke="#1E1C18"/>')
+        parts.append(f'<text x="{xp}" y="{plot_y1+20}" font-size="11" fill="#847C6C" text-anchor="middle">{yr}y</text>')
+    parts.append(f'<text x="{(plot_x0+plot_x1)/2}" y="{plot_y1+42}" font-size="12" fill="#3A362E" text-anchor="middle" font-weight="600">Years held by PE sponsor</text>')
+
+    # Y-axis ticks (deal size, log)
+    for val in [100, 300, 1000]:
+        yp = y_px(val)
+        parts.append(f'<line x1="{plot_x0-5}" y1="{yp}" x2="{plot_x0}" y2="{yp}" stroke="#1E1C18"/>')
+        parts.append(f'<text x="{plot_x0-10}" y="{yp+4}" font-size="11" fill="#847C6C" text-anchor="end">${val}m</text>')
+    parts.append(f'<text x="18" y="{(plot_y0+plot_y1)/2}" font-size="12" fill="#3A362E" text-anchor="middle" font-weight="600" transform="rotate(-90 18 {(plot_y0+plot_y1)/2})">Deal size (log scale)</text>')
+
+    # Quadrant labels
+    parts.append(f'<text x="{(aged_x+plot_x1)/2}" y="{plot_y0+16}" font-size="11" fill="#8A5A2B" text-anchor="middle" font-weight="700">PRIME EXIT CANDIDATES</text>')
+    parts.append(f'<text x="{(plot_x0+aged_x)/2}" y="{plot_y0+16}" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">RECENT LARGE BETS</text>')
+    parts.append(f'<text x="{(aged_x+plot_x1)/2}" y="{plot_y1-8}" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">AGED, LOWER PRIORITY</text>')
+    parts.append(f'<text x="{(plot_x0+aged_x)/2}" y="{plot_y1-8}" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">NEW / LOW PRIORITY</text>')
+
+    # Points
+    for p in matrix["points"]:
+        px, py = x_px(p["years_held"]), y_px(p["deal_size_usd_m"])
+        if p["confidence"] == "reported":
+            parts.append(f'<circle cx="{px}" cy="{py}" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/>')
+        else:
+            parts.append(f'<circle cx="{px}" cy="{py}" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/>')
+        short_name = p["entity"].split(" (")[0]
+        parts.append(f'<text x="{px+11}" y="{py+4}" font-size="11" fill="#1E1C18">{esc(short_name)}</text>')
+
+    parts.append("</svg>")
+    return "".join(parts)
 
 
 def entity_row_html(r: dict, entity_tags: dict, clusters_by_id: dict) -> str:
@@ -220,6 +287,15 @@ def main():
         for d in trends["drivers"]
     )
     next_trends_html = "".join(f"<li style='margin-bottom:8px;'>{esc(t)}</li>" for t in trends["next_trends"])
+
+    matrix = json.loads(MATRIX_JSON.read_text(encoding="utf-8"))
+    matrix_svg = build_matrix_svg(matrix)
+    matrix_no_data_html = "".join(
+        f'<li>{esc(e["entity"])}: {esc(e["why"])}</li>' for e in matrix.get("no_data", [])
+    )
+    matrix_excluded_html = "".join(
+        f'<li>{esc(e["entity"])}: {esc(e["why"])}</li>' for e in matrix.get("excluded", [])
+    )
 
     page = f"""<!doctype html>
 <html lang="en">
@@ -354,6 +430,7 @@ def main():
     <button class="tab-btn active" id="tab-btn-entities" onclick="showView('entities')">Specialist Healthcare Clinics</button>
     <button class="tab-btn" id="tab-btn-sponsors" onclick="showView('sponsors')">Private Equity Sponsors</button>
     <button class="tab-btn" id="tab-btn-trends" onclick="showView('trends')">Market Trends</button>
+    <button class="tab-btn" id="tab-btn-matrix" onclick="showView('matrix')">Hold Age × Deal Size</button>
   </div>
 
   <div class="layout">
@@ -397,6 +474,39 @@ def main():
         <div class="card">
           <h3 style="margin-bottom: 10px;">Next 5 trends to watch</h3>
           <ol style="font-size: 14px; line-height: 1.6; color: var(--body-text); margin: 0; padding-left: 18px;">{next_trends_html}</ol>
+        </div>
+      </div>
+
+      <div id="view-matrix" class="view">
+        <div class="callout" style="margin-bottom: 20px;">
+          <div class="callout-label">Hold Age × Deal Size</div>
+          <p>
+            Scoped to PE-backed healthcare entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
+          </p>
+        </div>
+
+        <div class="card">
+          {matrix_svg}
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px; font-size: 15px;">Basis for each point</h3>
+          <table class="drivers-table">
+            <thead><tr><th>Entity</th><th>Years held</th><th>Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
+            <tbody>
+              {"".join(f'<tr><td>{esc(p["entity"])}</td><td>{p["years_held"]}y</td><td>${p["deal_size_usd_m"]}m</td><td>{esc(p["confidence"])}</td><td>{esc(p["basis"])}</td></tr>' for p in matrix["points"])}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="quiet-box" style="margin-bottom: 12px;">
+          <strong>Not plotted - no usable deal-size basis:</strong>
+          <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_no_data_html}</ul>
+        </div>
+
+        <div class="quiet-box">
+          <strong>Excluded from scope:</strong>
+          <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_excluded_html}</ul>
         </div>
       </div>
 
