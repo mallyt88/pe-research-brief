@@ -1,16 +1,22 @@
 """
-Builds docs/healthcare.html from healthcare/entity_scores.json.
+Builds docs/healthcare.html ("Industries" in the site nav) from
+healthcare/entity_scores.json, healthcare/trends.json and
+healthcare/matrix_data.json.
 
-Two views on one page (toggle buttons, no framework/JS dependency beyond
-inline vanilla JS): "Specialist Healthcare Entities" (all entities ranked
-by exit-likelihood score) and "Private Equity Sponsors" (same data
-grouped by sponsor, so you can see each PE firm's SEA healthcare book in
-one place).
+Site IA (as of the Sponsors/Industries split): docs/index.html owns
+everything sponsor-centric (weekly brief, Approaching Year 5, and the
+Sponsor Holdings tab - moved here from this file). This page owns
+everything industry-centric, in two tabs:
+  - "Targets": who might get sold - the ranked entity table + Top 5 +
+    the Hold Age x Deal Size matrix, all answering the same question.
+  - "Trends": why it's happening, what's next - the 6 trend clusters,
+    regression drivers, next-5-to-watch.
 
 Note: the "Approaching Year 5 (2022 Entries)" cross-sector hold-period
 radar (healthcare/year5_watch.json) was tried here first, then moved to
-docs/index.html (the PE Weekly Brief) instead, since that data is
-cross-sector, not healthcare-specific, and fits that page better.
+docs/index.html, since that data is cross-sector, not healthcare-specific.
+The "Private Equity Sponsors" view was tried here too, then moved to
+docs/index.html for the same reason (Dec 2026 IA restructure).
 
 Run after healthcare/score_entities.py (which produces entity_scores.json).
 
@@ -23,7 +29,6 @@ import html
 import json
 import math
 import re
-from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -195,7 +200,7 @@ def entity_row_html(r: dict, entity_tags: dict, clusters_by_id: dict) -> str:
         source += f' <a href="index.html#{firmwatch_anchor}">brief →</a>'
     trend = trend_badge_html(r["entity"], entity_tags, clusters_by_id)
     return f"""
-        <tr>
+        <tr id="entity-{sponsor_slug(r['entity'])}">
           <td class="score-cell" style="color:{score_color(r['score'])};">{r['score']}</td>
           <td>{esc(r['entity'])}</td>
           <td>{esc(r['country'])}</td>
@@ -234,15 +239,15 @@ def top5_card_html(rank: int, r: dict, entity_tags: dict, clusters_by_id: dict) 
 def sponsor_card_html(sponsor: str, rows: list) -> str:
     rows_sorted = sorted(rows, key=lambda r: r["score"], reverse=True)
     holdings = "".join(
-        f'<div class="kv"><span>{esc(r["entity"])} ({esc(r["country"])})</span>'
+        f'<div class="kv"><span><a href="healthcare.html#entity-{sponsor_slug(r["entity"])}">{esc(r["entity"])}</a> ({esc(r["country"])})</span>'
         f'<span style="color:{score_color(r["score"])}; font-weight:600;">{r["score"]}/10</span></div>'
         for r in rows_sorted
     )
     top_score = max(r["score"] for r in rows)
     firmwatch_anchor = FIRMWATCH_FIRMS.get(sponsor)
     cross_link = (
-        f'<div class="cross-link"><a href="index.html#{firmwatch_anchor}">'
-        f'→ View {esc(sponsor)} on the PE Weekly Brief</a></div>'
+        f'<div class="cross-link"><a href="#{firmwatch_anchor}">'
+        f'→ This week\'s news on {esc(sponsor)}</a></div>'
         if firmwatch_anchor else ""
     )
     return f"""
@@ -270,14 +275,9 @@ def main():
 
     entity_rows = "".join(entity_row_html(r, entity_tags, clusters_by_id) for r in results_sorted)
 
-    sponsor_groups = defaultdict(list)
-    for r in results:
-        if r["pe_sponsor"]:
-            sponsor_groups[sponsor_root(r["pe_sponsor"])].append(r)
-    sponsor_cards = "".join(
-        sponsor_card_html(name, rows)
-        for name, rows in sorted(sponsor_groups.items(), key=lambda kv: max(r["score"] for r in kv[1]), reverse=True)
-    )
+    # Note: sponsor_card_html() is still used, but only by the throwaway script
+    # that regenerates docs/index.html's Sponsor Holdings tab content - not
+    # called here anymore now that view belongs to the Sponsors page.
 
     active_count = sum(1 for r in results if r["bucket"] not in ("no_signal", "fully_exited"))
 
@@ -398,8 +398,8 @@ def main():
       <span class="brand-sub">Private Equity Intelligence</span>
     </div>
     <div class="nav">
-      <a href="index.html">PE Weekly Brief</a>
-      <a href="healthcare.html">Healthcare Exit Watch</a>
+      <a href="index.html">Sponsors</a>
+      <a href="healthcare.html">Industries</a>
     </div>
   </div>
 </div>
@@ -427,16 +427,14 @@ def main():
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tab-btn-entities" onclick="showView('entities')">Specialist Healthcare Clinics</button>
-    <button class="tab-btn" id="tab-btn-sponsors" onclick="showView('sponsors')">Private Equity Sponsors</button>
-    <button class="tab-btn" id="tab-btn-trends" onclick="showView('trends')">Market Trends</button>
-    <button class="tab-btn" id="tab-btn-matrix" onclick="showView('matrix')">Hold Age × Deal Size</button>
+    <button class="tab-btn active" id="tab-btn-targets" onclick="showView('targets')">Targets</button>
+    <button class="tab-btn" id="tab-btn-trends" onclick="showView('trends')">Trends</button>
   </div>
 
   <div class="layout">
     <div class="main-col">
 
-      <div id="view-entities" class="view active">
+      <div id="view-targets" class="view active">
         <table>
           <thead>
             <tr>
@@ -447,41 +445,11 @@ def main():
             {entity_rows}
           </tbody>
         </table>
-      </div>
 
-      <div id="view-sponsors" class="view">
-        {sponsor_cards}
-      </div>
-
-      <div id="view-trends" class="view">
-        <div class="callout" style="margin-bottom: 20px;">
-          <div class="callout-label">SEA Healthcare Transaction Trends ({esc(trends["window_label"])})</div>
-          <p>
-            Six trend clusters drawn from real deal flow, not a guess. Entities tagged with a trend badge elsewhere on this page link back here. Two clusters (Vietnam re-opening, digital-health cooling) are geography/macro themes that don't map onto a single tracked entity.
-          </p>
-        </div>
-
-        {trend_clusters_html}
-
-        <div class="card">
-          <h3 style="margin-bottom: 10px;">If running a regression: likely drivers</h3>
-          <table class="drivers-table">
-            <thead><tr><th>Driver</th><th>Dir.</th><th>Evidence</th></tr></thead>
-            <tbody>{drivers_rows}</tbody>
-          </table>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom: 10px;">Next 5 trends to watch</h3>
-          <ol style="font-size: 14px; line-height: 1.6; color: var(--body-text); margin: 0; padding-left: 18px;">{next_trends_html}</ol>
-        </div>
-      </div>
-
-      <div id="view-matrix" class="view">
-        <div class="callout" style="margin-bottom: 20px;">
+        <div class="callout" style="margin: 28px 0 20px 0;">
           <div class="callout-label">Hold Age × Deal Size</div>
           <p>
-            Scoped to PE-backed healthcare entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
+            Same question as the table above (who's likely to sell), a different lens. Scoped to PE-backed entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
           </p>
         </div>
 
@@ -507,6 +475,30 @@ def main():
         <div class="quiet-box">
           <strong>Excluded from scope:</strong>
           <ul style="margin: 6px 0 0 0; padding-left: 18px;">{matrix_excluded_html}</ul>
+        </div>
+      </div>
+
+      <div id="view-trends" class="view">
+        <div class="callout" style="margin-bottom: 20px;">
+          <div class="callout-label">SEA Healthcare Transaction Trends ({esc(trends["window_label"])})</div>
+          <p>
+            Six trend clusters drawn from real deal flow, not a guess. Entities tagged with a trend badge elsewhere on this page link back here. Two clusters (Vietnam re-opening, digital-health cooling) are geography/macro themes that don't map onto a single tracked entity.
+          </p>
+        </div>
+
+        {trend_clusters_html}
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">If running a regression: likely drivers</h3>
+          <table class="drivers-table">
+            <thead><tr><th>Driver</th><th>Dir.</th><th>Evidence</th></tr></thead>
+            <tbody>{drivers_rows}</tbody>
+          </table>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px;">Next 5 trends to watch</h3>
+          <ol style="font-size: 14px; line-height: 1.6; color: var(--body-text); margin: 0; padding-left: 18px;">{next_trends_html}</ol>
         </div>
       </div>
 
@@ -555,15 +547,16 @@ function showView(name) {{
   document.getElementById('tab-btn-' + name).classList.add('active');
 }}
 
-// Cross-link support (Gap #3, and the trend badges above): a link to
-// #sponsor-tpg or #trend-ipo-exit-wave needs to switch to the tab that
-// actually contains that element before scrolling to it, since a hidden
-// .view (display:none) can't be scrolled into visibly and its tab won't
-// highlight as active just because the browser jumped the URL hash.
+// Cross-link support: a link to #entity-foo or #trend-ipo-exit-wave needs
+// to switch to the tab that actually contains that element before
+// scrolling to it, since a hidden .view (display:none) can't be scrolled
+// into visibly and its tab won't highlight as active just because the
+// browser jumped the URL hash. #entity-* rows live in Targets (also the
+// default tab, but routed explicitly in case a later change makes it not).
 function routeToHash() {{
   var hash = window.location.hash;
-  if (hash && hash.indexOf('#sponsor-') === 0) {{
-    showView('sponsors');
+  if (hash && hash.indexOf('#entity-') === 0) {{
+    showView('targets');
   }} else if (hash && hash.indexOf('#trend-') === 0) {{
     showView('trends');
   }} else {{

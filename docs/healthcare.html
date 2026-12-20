@@ -99,8 +99,8 @@
       <span class="brand-sub">Private Equity Intelligence</span>
     </div>
     <div class="nav">
-      <a href="index.html">PE Weekly Brief</a>
-      <a href="healthcare.html">Healthcare Exit Watch</a>
+      <a href="index.html">Sponsors</a>
+      <a href="healthcare.html">Industries</a>
     </div>
   </div>
 </div>
@@ -183,16 +183,14 @@
   </div>
 
   <div class="tabs">
-    <button class="tab-btn active" id="tab-btn-entities" onclick="showView('entities')">Specialist Healthcare Clinics</button>
-    <button class="tab-btn" id="tab-btn-sponsors" onclick="showView('sponsors')">Private Equity Sponsors</button>
-    <button class="tab-btn" id="tab-btn-trends" onclick="showView('trends')">Market Trends</button>
-    <button class="tab-btn" id="tab-btn-matrix" onclick="showView('matrix')">Hold Age × Deal Size</button>
+    <button class="tab-btn active" id="tab-btn-targets" onclick="showView('targets')">Targets</button>
+    <button class="tab-btn" id="tab-btn-trends" onclick="showView('trends')">Trends</button>
   </div>
 
   <div class="layout">
     <div class="main-col">
 
-      <div id="view-entities" class="view active">
+      <div id="view-targets" class="view active">
         <table>
           <thead>
             <tr>
@@ -201,7 +199,7 @@
           </thead>
           <tbody>
             
-        <tr>
+        <tr id="entity-asia-onehealthcare-a1health">
           <td class="score-cell" style="color:#1E1C18;">9.0</td>
           <td>Asia OneHealthcare (A1Health)</td>
           <td>Malaysia (+1 Vietnam)</td>
@@ -210,7 +208,7 @@
           <td>TPG (with Hong Leong)</td>
           <td>Draft IPO prospectus filed Oct 2026 (Bursa Malaysia), dual-track with a trade sale at ~MYR 30bn valuation — the most concrete, most recent signal in the whole set. <a href="https://www.thestar.com.my/business/business-news/2026/10/30/asia-onehealthcare-files-listing-draft-prospectus" target="_blank" rel="noopener">source →</a> <a href="index.html#tpg">brief →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-metro-pacific-health-mph">
           <td class="score-cell" style="color:#8A5A2B;">5.8</td>
           <td>Metro Pacific Health (MPH)</td>
           <td>Philippines</td>
@@ -219,7 +217,7 @@
           <td>KKR (with GIC)</td>
           <td>KKR/GIC hired banks Sept 2024 to sell their 80% stake (~$3.2bn headline valuation). Bids came in below target through Nov 2025/Jan 2026, and the sale was formally postponed Apr 2026 over a valuation gap (KKR wanted ~20x EBITDA vs bids of 10-15x). MPIC still wants to buy an additional ~30%. No public update since Apr 2026 (~8 months) - paused on price, not dead, but needs reconfirmation. <a href="https://bilyonaryo.com/2024/08/26/metro-pacific-healths-2024-agenda-auggie-palisoc-aims-for-61-occupancy-four-new-hospitals/health/" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-hmi-medical-health-management-international">
           <td class="score-cell" style="color:#8A5A2B;">5.0</td>
           <td>HMI Medical (Health Management International)</td>
           <td>Singapore / Malaysia</td>
@@ -228,7 +226,7 @@
           <td>EQT (Mid Market Asia III)</td>
           <td>EQT reportedly exploring a sale of its stake (~US$600m, WSJ) — reported, not a confirmed/launched process. <a href="https://www.marketscreener.com/news/eqt-looks-to-sell-stake-in-singapore-healthcare-provider-for-roughly-600-million-update-ce7f5cd9da88f72d" target="_blank" rel="noopener">source →</a> <a href="index.html#eqt">brief →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-foundation-healthcare">
           <td class="score-cell" style="color:#B8AC96;">3.4</td>
           <td>Foundation Healthcare</td>
           <td>Singapore</td>
@@ -237,7 +235,7 @@
           <td>SeaTown (Temasek / Seviora)</td>
           <td>IPO&#x27;d Jul 2026 but only partial liquidity (S$242m raised) — SeaTown likely still holds a stake to sell down further over time. <a href="https://www.biospectrumasia.com/article/pdf/28002" target="_blank" rel="noopener">source →</a> <a href="index.html#seatown">brief →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-tamarind-health">
           <td class="score-cell" style="color:#B8AC96;">1.6</td>
           <td>Tamarind Health</td>
           <td>Singapore / Malaysia / Philippines / Vietnam (+ HK, China)</td>
@@ -246,7 +244,7 @@
           <td>Templewater (+ 65 Equity Partners)</td>
           <td>&quot;Combined group may consider an SGX listing&quot; reads as a sponsor&#x27;s long-range roadmap comment, not an active process — Templewater only entered in 2025. <a href="https://dealstreetasia.com/?p=424493" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-ihh-healthcare-singapore-ops">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>IHH Healthcare – Singapore ops</td>
           <td>Singapore</td>
@@ -255,7 +253,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/klse/IHH/financials/" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-raffles-medical-group">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Raffles Medical Group</td>
           <td>Singapore</td>
@@ -264,7 +262,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.rafflesmedicalgroup.com/wp-content/uploads/2026/02/RafflesMedicalGroup_Media_Release_FY2025_Result_Announcement_23Feb2026.pdf" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-thomson-medical-group">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Thomson Medical Group</td>
           <td>Singapore / Malaysia / Vietnam</td>
@@ -273,7 +271,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://links.sgx.com/1.0.0/corporate-announcements/3HFAEU35DM0VTWJ3/902381_TMG%20FY2026%20Results%20Press%20Release.pdf" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-q-m-dental-group">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Q&amp;M Dental Group</td>
           <td>Singapore / Malaysia</td>
@@ -282,7 +280,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www-web.itiger.com/news/1137487598" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-singapore-medical-group">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Singapore Medical Group</td>
           <td>Singapore</td>
@@ -291,7 +289,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://links.sgx.com/1.0.0/corporate-announcements/6XI22D42BR9DP05M/714872_AGM%20FY2021%20Presentation.pdf" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-isec-healthcare">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>ISEC Healthcare</td>
           <td>Malaysia / Singapore</td>
@@ -300,7 +298,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://quartr.com/events/isec-healthcare-40t-h2-2025_FTeY3Wto" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-tmc-life-sciences-subsidiary-of-tmg">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>TMC Life Sciences (subsidiary of TMG)</td>
           <td>Malaysia</td>
@@ -309,7 +307,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://links.sgx.com/1.0.0/corporate-announcements/8L2GNQ1TE7EQSUPW/857935_TMG%20-%20FY2025%20Results%20Briefing.pdf" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-ihh-healthcare-malaysia-ops">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>IHH Healthcare – Malaysia ops</td>
           <td>Malaysia</td>
@@ -318,7 +316,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/klse/IHH/financials/" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-kpj-healthcare">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>KPJ Healthcare</td>
           <td>Malaysia</td>
@@ -327,7 +325,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.thestar.com.my/starpicks/2026/02/26/kpj-healthcare-bhd-reports-q4-fy2025-results-and-full-year-performance" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-avisena-healthcare">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Avisena Healthcare</td>
           <td>Malaysia</td>
@@ -336,7 +334,7 @@
           <td>KKR (minority, reported 20–25%)</td>
           <td>KKR&#x27;s stake is a brand-new deal (Sept 2026) — a sponsor that just bought in is not about to sell. <a href="https://www.thestar.com.my/business/business-news/2026/09/04/kkr-to-invest-in-malaysia039s-avisena-healthcare-to-support-expansion" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-bangkok-dusit-medical-services-bdms">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Bangkok Dusit Medical Services (BDMS)</td>
           <td>Thailand</td>
@@ -345,7 +343,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://quartr.com/events/bangkok-dusit-medical-services-pcl-bdms-q4-2025_FYgLzri3" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-bumrungrad-hospital">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Bumrungrad Hospital</td>
           <td>Thailand</td>
@@ -354,7 +352,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://quartr.com/events/bumrungrad-hospital-pcl-bh-q4-2025_FYYBLrvm" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-ramkhamhaeng-hospital-ram">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Ramkhamhaeng Hospital (RAM)</td>
           <td>Thailand</td>
@@ -363,7 +361,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://investor.ram-hosp.co.th/storage/downloads/company-snapshot/ram-company-snapshot-fy2025-en.pdf" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-bangkok-chain-hospital-bch">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Bangkok Chain Hospital (BCH)</td>
           <td>Thailand</td>
@@ -372,7 +370,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.kaohooninternational.com/?p=578050" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-thonburi-healthcare-group-thg">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Thonburi Healthcare Group (THG)</td>
           <td>Thailand</td>
@@ -381,7 +379,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://ir.thg.co.th/en/financial-info/financial-highlights" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-chularat-hospital-chg">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Chularat Hospital (CHG)</td>
           <td>Thailand</td>
@@ -390,7 +388,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.kaohooninternational.com/?p=578053" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-vibhavadi-medical-center-vibha">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Vibhavadi Medical Center (VIBHA)</td>
           <td>Thailand</td>
@@ -399,7 +397,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/bkk/VIBHA/financials/income-statement/" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-sikarin-skr">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Sikarin (SKR)</td>
           <td>Thailand</td>
@@ -408,7 +406,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/bkk/SKR/financials/income-statement/" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-principal-capital-princ">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Principal Capital (PRINC)</td>
           <td>Thailand</td>
@@ -417,7 +415,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/PRINC/revenue" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-praram-9-hospital-pr9">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Praram 9 Hospital (PR9)</td>
           <td>Thailand</td>
@@ -426,7 +424,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.kaohooninternational.com/markets/577195" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-the-klinique-medical-clinic-kliniq">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>The Klinique Medical Clinic (KLINIQ)</td>
           <td>Thailand</td>
@@ -435,7 +433,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/KLINIQ/financials" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-srivichaivejvivat-vih">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Srivichaivejvivat (VIH)</td>
           <td>Thailand</td>
@@ -444,7 +442,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/PRINC/revenue" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-thai-nakarin-hospital-tnh">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Thai Nakarin Hospital (TNH)</td>
           <td>Thailand</td>
@@ -453,7 +451,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-rajthanee-hospital-rjh">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Rajthanee Hospital (RJH)</td>
           <td>Thailand</td>
@@ -462,7 +460,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-patrangsit-healthcare-group-phg">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Patrangsit Healthcare Group (PHG)</td>
           <td>Thailand</td>
@@ -471,7 +469,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-nonthavej-hospital-ntv">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Nonthavej Hospital (NTV)</td>
           <td>Thailand</td>
@@ -480,7 +478,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stockanalysis.com/quote/bkk/NTV/financials/income-statement/" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-wattanapat-hospital-trang-wph">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Wattanapat Hospital Trang (WPH)</td>
           <td>Thailand</td>
@@ -489,7 +487,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://stock-analysis-sveltekit.pages.dev/quote/bkk/EKH/revenue" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-nakornthon-hospital-nkt">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Nakornthon Hospital (NKT)</td>
           <td>Thailand</td>
@@ -498,7 +496,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://investor.nakornthon.com/en/financial-info/financial-highlights" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-master-style-masterpiece-hospital">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Master Style (Masterpiece Hospital)</td>
           <td>Thailand</td>
@@ -507,7 +505,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://simplywall.st/stocks/th/healthcare/set-master/master-style-shares/past" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-vimut-hospital">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Vimut Hospital</td>
           <td>Thailand</td>
@@ -516,7 +514,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.inkl.com/news/vimut-reshapes-business-model" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-siloam-international-hospitals">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Siloam International Hospitals</td>
           <td>Indonesia</td>
@@ -525,7 +523,7 @@
           <td>CVC (with GIC, Temasek)</td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://market.bisnis.com/read/20260331/192/1963264/rs-siloam-silo-cetak-pendapatan-rp1284-triliun-pada-2025" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-medikaloka-hermina-heal">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Medikaloka Hermina (HEAL)</td>
           <td>Indonesia</td>
@@ -534,7 +532,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://bcasekuritas.co.id/en/latest-news/news/medikaloka-hermina-raih-pendapatan-rp713-triliun-hingga-desember-2025" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-mitra-keluarga-mika">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Mitra Keluarga (MIKA)</td>
           <td>Indonesia</td>
@@ -543,7 +541,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://market.bisnis.com/read/20260331/192/1963160/mitra-keluarga-mika-cetak-laba-bersih-rp136-triliun-sepanjang-2025-tumbuh-1905" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-mayapada-hospital-sraj">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Mayapada Hospital (SRAJ)</td>
           <td>Indonesia</td>
@@ -552,7 +550,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://market.bisnis.com/read/20260330/192/1962985/rs-mayapada-sraj-bukukan-rugi-jadi-rp199-miliar-pada-2025" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-primaya-hospital-pray">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Primaya Hospital (PRAY)</td>
           <td>Indonesia</td>
@@ -561,7 +559,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://investasi.kontan.co.id/news/primaya-hospital-pray-catat-pendapatan-tumbuh-25-kuartal-i-2026-ini-pendorongnya" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-sarana-meditama-metropolitan-emc-healthcare">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Sarana Meditama Metropolitan (EMC Healthcare)</td>
           <td>Indonesia</td>
@@ -570,7 +568,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://bcasekuritas.co.id/en/latest-news/news/pendapatan-same-capai-rp186-triliun-hingga-desember-2025" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-bundamedik-bmhs">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Bundamedik (BMHS)</td>
           <td>Indonesia</td>
@@ -579,7 +577,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://industri.kontan.co.id/news/bundamedik-bmhs-bukukan-pendapatan-rp-115-triliun-hingga-kuartal-iii-2025" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-jec-eye-hospitals-clinics-jecx">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>JEC Eye Hospitals &amp; Clinics (JECX)</td>
           <td>Indonesia</td>
@@ -588,7 +586,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://investasi.kontan.co.id/news/usai-ipo-jecx-genjot-ekspansi-dan-bidik-pendapatan-hingga-rp-1-triliun" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-st-luke-s-medical-center">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>St. Luke&#x27;s Medical Center</td>
           <td>Philippines</td>
@@ -597,7 +595,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.philstar.com/business/2025/06/20/2451795/st-lukes-breaking-ground-p18-billion-paraaque-hospital" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-the-medical-city">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>The Medical City</td>
           <td>Philippines</td>
@@ -606,7 +604,7 @@
           <td>CVC Capital Partners Asia V</td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.themedicalcity.com/news/medical-city-poised-renewed-growth-welcomes-cvc-capital-partners-asia-v-new-investor" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-vinmec">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Vinmec</td>
           <td>Vietnam</td>
@@ -615,7 +613,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://cafef.vn/vinmec.html" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-hoan-my-medical-corporation">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Hoan My Medical Corporation</td>
           <td>Vietnam</td>
@@ -624,7 +622,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://doanhnhan.baophapluat.vn/sach-no-trai-phieu-chuoi-benh-vien-y-khoa-hoan-my-lai-gan-1-9-ty-dong-moi-ngay.html" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-tam-anh-general-hospital-system">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Tam Anh General Hospital system</td>
           <td>Vietnam</td>
@@ -633,7 +631,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://thanhtra.com.vn/kinh-te/tai-chinh-ngan-hang/benh-vien-tam-anh-cua-dai-gia-nganh-duoc-ngo-chi-dung-kinh-doanh-dinh-dam-nhung-loi-nhuan-thap-kho-tin-191073.html" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-medical-saigon-group-m-t-s-i-g-n">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Medical Saigon Group (Mắt Sài Gòn)</td>
           <td>Vietnam</td>
@@ -642,7 +640,7 @@
           <td>KKR</td>
           <td>None public <a href="https://vcci.com.vn/tin-tuc/quy-ngoai-lien-tuc-do-von-vao-benh-vien-viet-ma-y-te-vao-ky-soi-dong" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-erha-clinic-group">
           <td class="score-cell" style="color:#B8AC96;">1</td>
           <td>Erha Clinic Group</td>
           <td>Indonesia</td>
@@ -651,7 +649,7 @@
           <td><span style="color:#B8AC96;">—</span></td>
           <td><span style="color:#B8AC96;">—</span> <a href="https://www.emis.com/php/company-profile/ID/PT_Erha_Clinic_Indonesia_en_12828466.html" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-fv-hospital-subsidiary-of-tmg">
           <td class="score-cell" style="color:#B8AC96;">0.5</td>
           <td>FV Hospital (subsidiary of TMG)</td>
           <td>Vietnam</td>
@@ -660,7 +658,7 @@
           <td>Quadria Capital (prior owner)</td>
           <td>Quadria already sold to TMG, completed Dec 2023 — no PE overhang left. <a href="https://links.sgx.com/1.0.0/corporate-announcements/8L2GNQ1TE7EQSUPW/857935_TMG%20-%20FY2025%20Results%20Briefing.pdf" target="_blank" rel="noopener">source →</a></td>
         </tr>
-        <tr>
+        <tr id="entity-sunway-healthcare">
           <td class="score-cell" style="color:#B8AC96;">0.5</td>
           <td>Sunway Healthcare</td>
           <td>Malaysia</td>
@@ -671,91 +669,37 @@
         </tr>
           </tbody>
         </table>
-      </div>
 
-      <div id="view-sponsors" class="view">
-        
-      <div class="card" id="sponsor-tpg">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 9.0/10</span>
+        <div class="callout" style="margin: 28px 0 20px 0;">
+          <div class="callout-label">Hold Age × Deal Size</div>
+          <p>
+            Same question as the table above (who's likely to sell), a different lens. Scoped to PE-backed entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
+          </p>
         </div>
-        <h3>TPG</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>Asia OneHealthcare (A1Health) (Malaysia (+1 Vietnam))</span><span style="color:#1E1C18; font-weight:600;">9.0/10</span></div></div>
-        <div class="cross-link"><a href="index.html#tpg">→ View TPG on the PE Weekly Brief</a></div>
-      </div>
-      <div class="card" id="sponsor-kkr">
-        <div class="tags">
-          <span class="tag tag-meta">3 SEA healthcare holdings</span>
-          <span class="tag tag-meta">Highest score: 5.8/10</span>
+
+        <div class="card">
+          <svg viewBox="0 0 740 460" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; font-family: 'Source Sans 3', sans-serif;"><rect x="375.0" y="30" width="285.0" height="159.5737423908286" fill="#F0EBDB" opacity="0.6"/><line x1="90" y1="30" x2="90" y2="400" stroke="#1E1C18" stroke-width="1.5"/><line x1="90" y1="400" x2="660" y2="400" stroke="#1E1C18" stroke-width="1.5"/><line x1="375.0" y1="30" x2="375.0" y2="400" stroke="#B8AC96" stroke-width="1" stroke-dasharray="4 3"/><line x1="90" y1="189.5737423908286" x2="660" y2="189.5737423908286" stroke="#B8AC96" stroke-width="1" stroke-dasharray="4 3"/><line x1="90.0" y1="400" x2="90.0" y2="405" stroke="#1E1C18"/><text x="90.0" y="420" font-size="11" fill="#847C6C" text-anchor="middle">0y</text><line x1="232.5" y1="400" x2="232.5" y2="405" stroke="#1E1C18"/><text x="232.5" y="420" font-size="11" fill="#847C6C" text-anchor="middle">2y</text><line x1="375.0" y1="400" x2="375.0" y2="405" stroke="#1E1C18"/><text x="375.0" y="420" font-size="11" fill="#847C6C" text-anchor="middle">4y</text><line x1="517.5" y1="400" x2="517.5" y2="405" stroke="#1E1C18"/><text x="517.5" y="420" font-size="11" fill="#847C6C" text-anchor="middle">6y</text><line x1="660.0" y1="400" x2="660.0" y2="405" stroke="#1E1C18"/><text x="660.0" y="420" font-size="11" fill="#847C6C" text-anchor="middle">8y</text><text x="375.0" y="442" font-size="12" fill="#3A362E" text-anchor="middle" font-weight="600">Years held by PE sponsor</text><line x1="85" y1="356.9391305870048" x2="90" y2="356.9391305870048" stroke="#1E1C18"/><text x="80" y="360.9391305870048" font-size="11" fill="#847C6C" text-anchor="end">$100m</text><line x1="85" y1="224.30519848221553" x2="90" y2="224.30519848221553" stroke="#1E1C18"/><text x="80" y="228.30519848221553" font-size="11" fill="#847C6C" text-anchor="end">$300m</text><line x1="85" y1="78.95123800670115" x2="90" y2="78.95123800670115" stroke="#1E1C18"/><text x="80" y="82.95123800670115" font-size="11" fill="#847C6C" text-anchor="end">$1000m</text><text x="18" y="215.0" font-size="12" fill="#3A362E" text-anchor="middle" font-weight="600" transform="rotate(-90 18 215.0)">Deal size (log scale)</text><text x="517.5" y="46" font-size="11" fill="#8A5A2B" text-anchor="middle" font-weight="700">PRIME EXIT CANDIDATES</text><text x="232.5" y="46" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">RECENT LARGE BETS</text><text x="517.5" y="392" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">AGED, LOWER PRIORITY</text><text x="232.5" y="392" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">NEW / LOW PRIORITY</text><circle cx="588.75" cy="56.93981028603946" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="599.75" y="60.93981028603946" font-size="11" fill="#1E1C18">Asia OneHealthcare</text><circle cx="232.5" cy="75.38264496433061" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="243.5" y="79.38264496433061" font-size="11" fill="#1E1C18">Siloam International Hospitals</text><circle cx="588.75" cy="134.73213579042164" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="599.75" y="138.73213579042164" font-size="11" fill="#1E1C18">Metro Pacific Health</text><circle cx="588.75" cy="174.81857774543005" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="599.75" y="178.81857774543005" font-size="11" fill="#1E1C18">HMI Medical</text><circle cx="161.25" cy="175.89172799177527" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/><text x="172.25" y="179.89172799177527" font-size="11" fill="#1E1C18">Tamarind Health</text><circle cx="90.0" cy="216.51355267686807" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/><text x="101.0" y="220.51355267686807" font-size="11" fill="#1E1C18">Avisena Healthcare</text><circle cx="446.25" cy="285.9764648596419" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="457.25" y="289.9764648596419" font-size="11" fill="#1E1C18">Sunway Healthcare</text><circle cx="303.75" cy="345.4324652716298" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/><text x="314.75" y="349.4324652716298" font-size="11" fill="#1E1C18">Foundation Healthcare</text></svg>
         </div>
-        <h3>KKR</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>Metro Pacific Health (MPH) (Philippines)</span><span style="color:#8A5A2B; font-weight:600;">5.8/10</span></div><div class="kv"><span>Avisena Healthcare (Malaysia)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div><div class="kv"><span>Medical Saigon Group (Mắt Sài Gòn) (Vietnam)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div></div>
-        
-      </div>
-      <div class="card" id="sponsor-eqt">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 5.0/10</span>
+
+        <div class="card">
+          <h3 style="margin-bottom: 10px; font-size: 15px;">Basis for each point</h3>
+          <table class="drivers-table">
+            <thead><tr><th>Entity</th><th>Years held</th><th>Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
+            <tbody>
+              <tr><td>Asia OneHealthcare (A1Health)</td><td>7y</td><td>$1200m</td><td>reported</td><td>~US$1.2bn for 17 Columbia Asia hospitals, TPG&#x27;s original 2019 entry</td></tr><tr><td>Siloam International Hospitals</td><td>2y</td><td>$1030m</td><td>reported</td><td>IDR 16.68tn (~US$1.03bn) for 5.85bn shares from Lippo, Sept 2024, CVC-led consortium</td></tr><tr><td>Metro Pacific Health (MPH)</td><td>7y</td><td>$630m</td><td>reported</td><td>PHP 35.3bn (equity + exchangeable bonds), KKR/GIC&#x27;s 2019 entry</td></tr><tr><td>HMI Medical (Health Management International)</td><td>7y</td><td>$452m</td><td>reported</td><td>Take-private valued HMI at S$611m (S$0.73/share) - EQT&#x27;s 2019 entry</td></tr><tr><td>Tamarind Health</td><td>1y</td><td>$448m</td><td>estimated</td><td>TalkMed take-private at S$606m (S$0.456/share) - this is one component of the Templewater-controlled group, not Tamarind&#x27;s total deal size</td></tr><tr><td>Avisena Healthcare</td><td>0y</td><td>$320m</td><td>estimated</td><td>KKR&#x27;s actual stake price is undisclosed; bidding reportedly valued the whole company at ~MYR 1.5bn (~US$320m), used here as a rough proxy</td></tr><tr><td>Sunway Healthcare</td><td>5y</td><td>$180m</td><td>reported</td><td>GIC&#x27;s specific stake: 16% for MYR 750m (~US$180m) - this is GIC&#x27;s check size, not the whole company&#x27;s value, and the position is now mostly exited via the 2026 IPO</td></tr><tr><td>Foundation Healthcare</td><td>3y</td><td>$110m</td><td>estimated</td><td>~US$110m total raised, per CB Insights - unconfirmed</td></tr>
+            </tbody>
+          </table>
         </div>
-        <h3>EQT</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>HMI Medical (Health Management International) (Singapore / Malaysia)</span><span style="color:#8A5A2B; font-weight:600;">5.0/10</span></div></div>
-        <div class="cross-link"><a href="index.html#eqt">→ View EQT on the PE Weekly Brief</a></div>
-      </div>
-      <div class="card" id="sponsor-seatown">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 3.4/10</span>
+
+        <div class="quiet-box" style="margin-bottom: 12px;">
+          <strong>Not plotted - no usable deal-size basis:</strong>
+          <ul style="margin: 6px 0 0 0; padding-left: 18px;"><li>The Medical City: Deal size undisclosed with no comparable basis found to even estimate from</li><li>Medical Saigon Group (Mắt Sài Gòn): Deal size undisclosed with no comparable basis found to even estimate from</li></ul>
         </div>
-        <h3>SeaTown</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>Foundation Healthcare (Singapore)</span><span style="color:#B8AC96; font-weight:600;">3.4/10</span></div></div>
-        <div class="cross-link"><a href="index.html#seatown">→ View SeaTown on the PE Weekly Brief</a></div>
-      </div>
-      <div class="card" id="sponsor-templewater">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 1.6/10</span>
+
+        <div class="quiet-box">
+          <strong>Excluded from scope:</strong>
+          <ul style="margin: 6px 0 0 0; padding-left: 18px;"><li>FV Hospital (subsidiary of TMG): Quadria already fully exited this (sold to TMG, completed Dec 2023) - no longer a currently PE-owned asset</li></ul>
         </div>
-        <h3>Templewater</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>Tamarind Health (Singapore / Malaysia / Philippines / Vietnam (+ HK, China))</span><span style="color:#B8AC96; font-weight:600;">1.6/10</span></div></div>
-        
-      </div>
-      <div class="card" id="sponsor-cvc">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 1/10</span>
-        </div>
-        <h3>CVC</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>Siloam International Hospitals (Indonesia)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div></div>
-        
-      </div>
-      <div class="card" id="sponsor-cvc-capital-partners-asia-v">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 1/10</span>
-        </div>
-        <h3>CVC Capital Partners Asia V</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>The Medical City (Philippines)</span><span style="color:#B8AC96; font-weight:600;">1/10</span></div></div>
-        
-      </div>
-      <div class="card" id="sponsor-quadria-capital">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 0.5/10</span>
-        </div>
-        <h3>Quadria Capital</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>FV Hospital (subsidiary of TMG) (Vietnam)</span><span style="color:#B8AC96; font-weight:600;">0.5/10</span></div></div>
-        
-      </div>
-      <div class="card" id="sponsor-gic">
-        <div class="tags">
-          <span class="tag tag-meta">1 SEA healthcare holding</span>
-          <span class="tag tag-meta">Highest score: 0.5/10</span>
-        </div>
-        <h3>GIC</h3>
-        <div style="margin-top: 10px;"><div class="kv"><span>Sunway Healthcare (Malaysia)</span><span style="color:#B8AC96; font-weight:600;">0.5/10</span></div></div>
-        
-      </div>
       </div>
 
       <div id="view-trends" class="view">
@@ -824,39 +768,6 @@
         </div>
       </div>
 
-      <div id="view-matrix" class="view">
-        <div class="callout" style="margin-bottom: 20px;">
-          <div class="callout-label">Hold Age × Deal Size</div>
-          <p>
-            Scoped to PE-backed healthcare entities currently still held (excludes FV Hospital, already fully exited by Quadria). Solid dots = deal size reported in source research; dashed/hollow dots = estimated from a comparable or an indirect figure (see basis below). The dashed lines mark this project's 4-7yr PE hold-period thesis (vertical, at year 4) and a $400m size threshold (horizontal) - not data-derived medians.
-          </p>
-        </div>
-
-        <div class="card">
-          <svg viewBox="0 0 740 460" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; font-family: 'Source Sans 3', sans-serif;"><rect x="375.0" y="30" width="285.0" height="159.5737423908286" fill="#F0EBDB" opacity="0.6"/><line x1="90" y1="30" x2="90" y2="400" stroke="#1E1C18" stroke-width="1.5"/><line x1="90" y1="400" x2="660" y2="400" stroke="#1E1C18" stroke-width="1.5"/><line x1="375.0" y1="30" x2="375.0" y2="400" stroke="#B8AC96" stroke-width="1" stroke-dasharray="4 3"/><line x1="90" y1="189.5737423908286" x2="660" y2="189.5737423908286" stroke="#B8AC96" stroke-width="1" stroke-dasharray="4 3"/><line x1="90.0" y1="400" x2="90.0" y2="405" stroke="#1E1C18"/><text x="90.0" y="420" font-size="11" fill="#847C6C" text-anchor="middle">0y</text><line x1="232.5" y1="400" x2="232.5" y2="405" stroke="#1E1C18"/><text x="232.5" y="420" font-size="11" fill="#847C6C" text-anchor="middle">2y</text><line x1="375.0" y1="400" x2="375.0" y2="405" stroke="#1E1C18"/><text x="375.0" y="420" font-size="11" fill="#847C6C" text-anchor="middle">4y</text><line x1="517.5" y1="400" x2="517.5" y2="405" stroke="#1E1C18"/><text x="517.5" y="420" font-size="11" fill="#847C6C" text-anchor="middle">6y</text><line x1="660.0" y1="400" x2="660.0" y2="405" stroke="#1E1C18"/><text x="660.0" y="420" font-size="11" fill="#847C6C" text-anchor="middle">8y</text><text x="375.0" y="442" font-size="12" fill="#3A362E" text-anchor="middle" font-weight="600">Years held by PE sponsor</text><line x1="85" y1="356.9391305870048" x2="90" y2="356.9391305870048" stroke="#1E1C18"/><text x="80" y="360.9391305870048" font-size="11" fill="#847C6C" text-anchor="end">$100m</text><line x1="85" y1="224.30519848221553" x2="90" y2="224.30519848221553" stroke="#1E1C18"/><text x="80" y="228.30519848221553" font-size="11" fill="#847C6C" text-anchor="end">$300m</text><line x1="85" y1="78.95123800670115" x2="90" y2="78.95123800670115" stroke="#1E1C18"/><text x="80" y="82.95123800670115" font-size="11" fill="#847C6C" text-anchor="end">$1000m</text><text x="18" y="215.0" font-size="12" fill="#3A362E" text-anchor="middle" font-weight="600" transform="rotate(-90 18 215.0)">Deal size (log scale)</text><text x="517.5" y="46" font-size="11" fill="#8A5A2B" text-anchor="middle" font-weight="700">PRIME EXIT CANDIDATES</text><text x="232.5" y="46" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">RECENT LARGE BETS</text><text x="517.5" y="392" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">AGED, LOWER PRIORITY</text><text x="232.5" y="392" font-size="11" fill="#B8AC96" text-anchor="middle" font-weight="700">NEW / LOW PRIORITY</text><circle cx="588.75" cy="56.93981028603946" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="599.75" y="60.93981028603946" font-size="11" fill="#1E1C18">Asia OneHealthcare</text><circle cx="232.5" cy="75.38264496433061" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="243.5" y="79.38264496433061" font-size="11" fill="#1E1C18">Siloam International Hospitals</text><circle cx="588.75" cy="134.73213579042164" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="599.75" y="138.73213579042164" font-size="11" fill="#1E1C18">Metro Pacific Health</text><circle cx="588.75" cy="174.81857774543005" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="599.75" y="178.81857774543005" font-size="11" fill="#1E1C18">HMI Medical</text><circle cx="161.25" cy="175.89172799177527" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/><text x="172.25" y="179.89172799177527" font-size="11" fill="#1E1C18">Tamarind Health</text><circle cx="90.0" cy="216.51355267686807" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/><text x="101.0" y="220.51355267686807" font-size="11" fill="#1E1C18">Avisena Healthcare</text><circle cx="446.25" cy="285.9764648596419" r="8" fill="#8A5A2B" stroke="#fff" stroke-width="1.5"/><text x="457.25" y="289.9764648596419" font-size="11" fill="#1E1C18">Sunway Healthcare</text><circle cx="303.75" cy="345.4324652716298" r="8" fill="#F4F2ED" stroke="#8A5A2B" stroke-width="2" stroke-dasharray="2 1.5"/><text x="314.75" y="349.4324652716298" font-size="11" fill="#1E1C18">Foundation Healthcare</text></svg>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom: 10px; font-size: 15px;">Basis for each point</h3>
-          <table class="drivers-table">
-            <thead><tr><th>Entity</th><th>Years held</th><th>Deal size</th><th>Confidence</th><th>Basis</th></tr></thead>
-            <tbody>
-              <tr><td>Asia OneHealthcare (A1Health)</td><td>7y</td><td>$1200m</td><td>reported</td><td>~US$1.2bn for 17 Columbia Asia hospitals, TPG&#x27;s original 2019 entry</td></tr><tr><td>Siloam International Hospitals</td><td>2y</td><td>$1030m</td><td>reported</td><td>IDR 16.68tn (~US$1.03bn) for 5.85bn shares from Lippo, Sept 2024, CVC-led consortium</td></tr><tr><td>Metro Pacific Health (MPH)</td><td>7y</td><td>$630m</td><td>reported</td><td>PHP 35.3bn (equity + exchangeable bonds), KKR/GIC&#x27;s 2019 entry</td></tr><tr><td>HMI Medical (Health Management International)</td><td>7y</td><td>$452m</td><td>reported</td><td>Take-private valued HMI at S$611m (S$0.73/share) - EQT&#x27;s 2019 entry</td></tr><tr><td>Tamarind Health</td><td>1y</td><td>$448m</td><td>estimated</td><td>TalkMed take-private at S$606m (S$0.456/share) - this is one component of the Templewater-controlled group, not Tamarind&#x27;s total deal size</td></tr><tr><td>Avisena Healthcare</td><td>0y</td><td>$320m</td><td>estimated</td><td>KKR&#x27;s actual stake price is undisclosed; bidding reportedly valued the whole company at ~MYR 1.5bn (~US$320m), used here as a rough proxy</td></tr><tr><td>Sunway Healthcare</td><td>5y</td><td>$180m</td><td>reported</td><td>GIC&#x27;s specific stake: 16% for MYR 750m (~US$180m) - this is GIC&#x27;s check size, not the whole company&#x27;s value, and the position is now mostly exited via the 2026 IPO</td></tr><tr><td>Foundation Healthcare</td><td>3y</td><td>$110m</td><td>estimated</td><td>~US$110m total raised, per CB Insights - unconfirmed</td></tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="quiet-box" style="margin-bottom: 12px;">
-          <strong>Not plotted - no usable deal-size basis:</strong>
-          <ul style="margin: 6px 0 0 0; padding-left: 18px;"><li>The Medical City: Deal size undisclosed with no comparable basis found to even estimate from</li><li>Medical Saigon Group (Mắt Sài Gòn): Deal size undisclosed with no comparable basis found to even estimate from</li></ul>
-        </div>
-
-        <div class="quiet-box">
-          <strong>Excluded from scope:</strong>
-          <ul style="margin: 6px 0 0 0; padding-left: 18px;"><li>FV Hospital (subsidiary of TMG): Quadria already fully exited this (sold to TMG, completed Dec 2023) - no longer a currently PE-owned asset</li></ul>
-        </div>
-      </div>
-
     </div>
 
     <div class="sidebar">
@@ -902,15 +813,16 @@ function showView(name) {
   document.getElementById('tab-btn-' + name).classList.add('active');
 }
 
-// Cross-link support (Gap #3, and the trend badges above): a link to
-// #sponsor-tpg or #trend-ipo-exit-wave needs to switch to the tab that
-// actually contains that element before scrolling to it, since a hidden
-// .view (display:none) can't be scrolled into visibly and its tab won't
-// highlight as active just because the browser jumped the URL hash.
+// Cross-link support: a link to #entity-foo or #trend-ipo-exit-wave needs
+// to switch to the tab that actually contains that element before
+// scrolling to it, since a hidden .view (display:none) can't be scrolled
+// into visibly and its tab won't highlight as active just because the
+// browser jumped the URL hash. #entity-* rows live in Targets (also the
+// default tab, but routed explicitly in case a later change makes it not).
 function routeToHash() {
   var hash = window.location.hash;
-  if (hash && hash.indexOf('#sponsor-') === 0) {
-    showView('sponsors');
+  if (hash && hash.indexOf('#entity-') === 0) {
+    showView('targets');
   } else if (hash && hash.indexOf('#trend-') === 0) {
     showView('trends');
   } else {
